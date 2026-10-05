@@ -1,1 +1,25 @@
-Welcome to the underworld3 wiki!
+# Underworld3 working notes
+
+These pages hold what we currently understand about the parts of Underworld3 that are still moving: the methods we are building, what the benchmarks say, which experiments would settle the open questions, and what we tried that did not work. They are rewritten in place as the understanding changes; the **History** list at the foot of each page says what changed and why.
+
+They are not the documentation. `docs/` in the repository says how to use what works, at a version, and goes through review. A finding moves from here to there when it has stopped moving. The argument itself happens in [Discussions](https://github.com/underworldcode/underworld3/discussions); the task list is the [Underworld roadmap](https://github.com/orgs/underworldcode/projects/10) Project. The protocol for all three is in `docs/developer/guides/planning-on-github.md`.
+
+## Topic pages
+
+- [[Constitutive models]] — the viscoelastic library, FENE-P and its record, the integrator.
+- [[Transport histories]] — the semi-Lagrangian flavours and the Eulerian path; which to use where.
+- [[Particle-to-field projection]] — reading scattered values back onto a field; the regularisations and their failures.
+- [[Solvers and multigrid]] — making the nonlinear solves converge; how they fail.
+- [[Benchmarks]] — what we are chasing, with status and the next target.
+
+## Campaign pages
+
+- [[Cylinder campaign 2026]] — what we ran on the confined cylinder and what came out; the lessons live on the topic pages.
+
+## Process
+
+- [[How we plan]] — Project, Discussions, wiki, issues; how a session or a person adds to them.
+
+## How to edit
+
+Clone `https://github.com/underworldcode/underworld3.wiki.git`, edit the page, add a dated line to its History, commit, push. Write in our voice: what we tried, why, what happened, what we do now. Keep the dead ends; they are the part a polished document deletes and a transcript buries.

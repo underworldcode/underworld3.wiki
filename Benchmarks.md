@@ -1,0 +1,27 @@
+# Benchmarks
+
+What we are chasing for viscoelastic flow, what each one has told us, and what is next. Numbers are from our runs unless marked as the reference.
+
+| Benchmark | Reference | Status (2026-10-05) |
+|---|---|---|
+| Steady simple shear, Oldroyd-B and FENE-P | closed forms; FENE-P: f²(f−1) = 2Wi²/L² | **Done.** Oldroyd-B exact. FENE-P first order in dt/λ: shear-stress errors +0.0068, +0.0034, +0.0018 at dt 0.1, 0.05, 0.025 (`tests/test_1068_fene_p.py`). |
+| Waters and King start-up shear | analytic transient | **Done.** Separates the three histories: nodal converges, integration-point degrades as dt falls, Eulerian diverges at every dt. The peak tests the integrator, the settled state tests the transport. |
+| DFG 2D-2 Newtonian cylinder, Re 100 | cd 3.22–3.24, cl max 0.99–1.01, St 0.295–0.305 | **Passed at res 40**: cl 0.993, St 0.305, cd 3.17 (2% low, resolution). Validates geometry, forces and time stepping. |
+| Cross-slot instability, Oldroyd-B | pitchfork at De 0.35 (Poole) | **Found, threshold off.** The bifurcation appears only with the log store, SPD update and exp read, at De 0.71. Parked. |
+| VE cylinder, Re 100 (DFG geometry) | none for this geometry; Richter et al. 2010 is FENE-P, 3-D, β 0.9 | **Open.** Shedding stops at Wi 0.5 with the global projection; cell fit and Eulerian stress keep shedding. A qualitative result with a scheme dependence. |
+
+## Next target
+
+Creeping flow past a confined cylinder, Oldroyd-B, β 0.59, 2:1 blockage, Re 0. The drag coefficient against Wi is tabulated to four figures by Alves, Fan and Hulsen (132.36 at Wi 0 falling to about 117.8 by Wi 0.7; the log-conformation papers go past Wi 1). It needs a 2:1 channel and the Stokes limit of the existing cylinder driver, nothing new in the library, and it is the first place the four histories and two reconstructions can be ranked against a published number. The wall stress boundary layer that dominates the drag is exactly what the reconstruction question is about.
+
+After that, FENE-P at Re 100 against Richter et al. 2010, as a trend comparison (β and dimensionality differ).
+
+## What we learned about benchmarking itself
+
+- Look at the frame, check it has saturated, then tabulate. Three comparisons lied in one afternoon before we made that a rule.
+- A test asserts against a hard baseline or it is not a test.
+- A metric needs a fixture that shows the effect: a regularisation checked only on a stable run hid an 18% diffusion.
+
+## History
+
+- 2026-10-05 — created.
