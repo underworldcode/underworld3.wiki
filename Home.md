@@ -15,6 +15,7 @@ They are not the documentation. `docs/` in the repository says how to use what w
 ## Campaign pages
 
 - [[Cylinder campaign 2026]] — what we ran on the confined cylinder and what came out; the lessons live on the topic pages.
+- [[Spiegelman notch campaign 2026]] — the viscoplastic notch: what we ran from the δ homotopies to the onset ladders and FAS, what converged, what to discount; the solver lessons are on [[Solvers and multigrid]].
 
 ## Process
 
