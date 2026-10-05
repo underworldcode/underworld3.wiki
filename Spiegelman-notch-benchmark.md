@@ -1,6 +1,6 @@
 # Spiegelman notch benchmark
 
-The viscoplastic notch-localisation problem of Spiegelman, May and Wilson (2016, G³, doi:10.1002/2015GC006228), also run as the ASPECT Newton-solver benchmark set and in Fraters et al. (2018, GJI). One page per benchmark type: this is the notch; the viscoelastic set is [[Benchmarks]]. The campaign that produced our numbers is [[Spiegelman notch campaign 2026]]; the solver lessons are on [[Solvers and multigrid]].
+The viscoplastic notch-localisation problem of Spiegelman, May and Wilson (2016, G³, doi:10.1002/2015GC006228), also run as the ASPECT Newton-solver benchmark set and in Fraters et al. (2018, GJI). One page per benchmark type: this is the notch; the index of all benchmark types is [[Benchmarks]]. The campaign that produced our numbers is [[Spiegelman notch campaign 2026]]; the solver lessons are on [[Solvers and multigrid]].
 
 ## The problem
 

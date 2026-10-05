@@ -28,7 +28,7 @@ Each movie has two panels: the stress-history magnitude (asinh scale) with strea
 *Free-slip cylinder: no shedding, one steady birefringent strand.*
 
 ![Re 100 Wi 0.5 res 40 forces](images/re100_wi05_r40_forces.png)
-*Re 100, Wi 0.5, res 40: lift and drag for every stress scheme (see [[Benchmarks]]).*
+*Re 100, Wi 0.5, res 40: lift and drag for every stress scheme (see [[Confined cylinder benchmark]]).*
 
 ![FENE-P Wi sweep at res 20](images/re100_fene_r20_lift.png)
 *FENE-P at res 20 on the log(f c) record: Wi 0.5 and 1 shed weakly; Wi 2 is not resolved on this mesh.*
