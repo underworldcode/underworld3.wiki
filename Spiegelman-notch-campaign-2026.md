@@ -74,7 +74,7 @@ The notch at ξ = 0 and n = 3 is where the discretisation may hold no solution; 
 
 ## Lessons recorded elsewhere
 
-The two linear failure modes, the restart, the gauge, the ladders, the h-sweep tangent test and the FAS verdict ([[Solvers and multigrid]]); the benchmark row ([[Benchmarks]]).
+The two linear failure modes, the restart, the gauge, the ladders, the h-sweep tangent test and the FAS verdict ([[Solvers and multigrid]]); the benchmark page ([[Spiegelman notch benchmark]]).
 
 ## Next
 

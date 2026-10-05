@@ -1,6 +1,6 @@
 # Benchmarks
 
-What we are chasing for viscoelastic flow, what each one has told us, and what is next. Numbers are from our runs unless marked as the reference.
+The viscoelastic set: what we are chasing for viscoelastic flow, what each one has told us, and what is next. One page per benchmark type — the viscoplastic notch is [[Spiegelman notch benchmark]]. Numbers are from our runs unless marked as the reference.
 
 | Benchmark | Reference | Status (2026-10-05) |
 |---|---|---|
@@ -9,7 +9,6 @@ What we are chasing for viscoelastic flow, what each one has told us, and what i
 | DFG 2D-2 Newtonian cylinder, Re 100 | cd 3.22–3.24, cl max 0.99–1.01, St 0.295–0.305 | **Passed at res 40**: cl 0.993, St 0.305, cd 3.17 (2% low, resolution). Validates geometry, forces and time stepping. |
 | Cross-slot instability, Oldroyd-B | pitchfork at De 0.35 (Poole) | **Found, threshold off.** The bifurcation appears only with the log store, SPD update and exp read, at De 0.71. Parked. |
 | VE cylinder, Re 100 (DFG geometry) | none for this geometry; Richter et al. 2010 is FENE-P, 3-D, β 0.9 | **Open.** Shedding stops at Wi 0.5 with the global projection; cell fit and Eulerian stress keep shedding. A qualitative result with a scheme dependence. |
-| Spiegelman notch (viscoplastic localisation; Spiegelman, May & Wilson 2016; ASPECT Newton benchmark set; Fraters et al. 2018; band angles after Kaus 2010) | The reference is solver behaviour, not a number: consistent Newton stalls or diverges from the viscous guess at higher φ, resolution and η_bg·V, and the published fix is a Newton–Picard hybrid with a stabilised Jacobian. Shear-band angles near the Coulomb value 45° ± φ/2 in the sharp limit. | **Convergence reproduced and explained; widths not yet converged.** We reproduce the stall and trace it to two linear failures of the consistent tangent (indefinite Schur from the yield–pressure coupling; a mechanism mode in the yielded layer) plus FGMRES(30) stagnation. Converged sharp-law states at η_bg·V up to 2.5e24 (cold blend 91 its / 20k velocity cycles; cohesion ladder from the onset, full Newton on every rung). n = 3 + yield converged only at ξ = 1e-3. No width-versus-h scan yet (the Phase 2 roadmap item), so no band-angle or width comparison is claimed. See [[Spiegelman notch campaign 2026]]. |
 
 ## Figures
 
@@ -24,10 +23,6 @@ What we are chasing for viscoelastic flow, what each one has told us, and what i
 ![Re 100 Wi 0.5 res 40 forces for every stress scheme](images/re100_wi05_r40_forces.png)
 
 *The open VE cylinder case: lift and drag at Re 100, Wi 0.5, res 40 for every stress scheme. The global projection runs go steady; the cell fit and the Eulerian stress keep shedding. The Eulerian run's lift sits about a mean of −0.5, an asymmetry we have not explained and should not forget. Newtonian for reference.*
-
-![the velocity mode a cold Newton state cannot solve](images/notch-stalled-velocity-mode.png)
-
-*The notch benchmark's hard state (η_bg 5e24, iteration 2 from cold): the strong layer is entirely yielded (top), and the Newton velocity block carries a near-rigid translation of its left half (middle) at a strain rate two to three decades below the notch value (bottom) — a mechanism mode with Rayleigh quotient 1.8e-7 that no multigrid resolves and FGMRES(30) cannot build. The benchmark's reference behaviour, reproduced and explained.*
 
 ## Next target
 
@@ -44,4 +39,4 @@ After that, FENE-P at Re 100 against Richter et al. 2010, as a trend comparison 
 ## History
 
 - 2026-10-05 — created; figures added for the DFG validation, the resolution collapse, the FENE-P convergence and the Re 100 force traces.
-- 2026-10-05 — Spiegelman notch row and the stalled-mode figure added from the plasticity campaign.
+- 2026-10-05 — the notch row added here was moved to its own page, [[Spiegelman notch benchmark]]: one page per benchmark type.
