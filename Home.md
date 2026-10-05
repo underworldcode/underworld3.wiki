@@ -20,6 +20,10 @@ They are not the documentation. `docs/` in the repository says how to use what w
 
 - [[How we plan]] — Project, Discussions, wiki, issues; how a session or a person adds to them.
 
+## Lifecycle
+
+A **campaign page** is a log while the campaign runs and for a while after; it is retired when its results have either been discounted or recorded on topic pages. A **topic page** graduates to `docs/` once its content has stopped moving, and is retired when there is little left to add. Retired pages move under a `Retired` heading here with their last History line, not deleted: the dead ends they record are still worth finding.
+
 ## How to edit
 
 Clone `https://github.com/underworldcode/underworld3.wiki.git`, edit the page, add a dated line to its History, commit, push. Write in our voice: what we tried, why, what happened, what we do now. Keep the dead ends; they are the part a polished document deletes and a transcript buries.
