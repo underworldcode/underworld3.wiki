@@ -6,7 +6,7 @@ They are not the documentation. `docs/` in the repository says how to use what w
 
 ## Topic pages
 
-- [[Constitutive models]] — the viscoelastic library, FENE-P and its record, the integrator.
+- [[Viscoelastic Constitutive models]] — the viscoelastic library, FENE-P and its record, the integrator.
 - [[Transport histories]] — the semi-Lagrangian flavours and the Eulerian path; which to use where.
 - [[Particle-to-field projection]] — reading scattered values back onto a field; the regularisations and their failures.
 - [[Solvers and multigrid]] — making the nonlinear solves converge; how they fail.
