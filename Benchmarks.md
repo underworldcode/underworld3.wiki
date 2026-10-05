@@ -18,7 +18,7 @@ The viscoelastic set: what we are chasing for viscoelastic flow, what each one h
 
 ![Resolution collapse and FENE-P convergence](images/resolution_and_fene_convergence.png)
 
-*Left: at Re 200, Wi 0.5 the settled lift amplitude falls with resolution in every scheme, so coarse "nice vortices" are an artefact. Right: FENE-P steady shear against the cubic $f^2(f-1) = 2\mathrm{Wi}^2/L^2$, first order in $\Delta t/\lambda$.*
+*Left: at Re 200, Wi 0.5 the settled lift amplitude falls with resolution in every scheme, so coarse "nice vortices" are an artefact. Right: FENE-P steady shear against the cubic $`f^2(f-1) = 2\mathrm{Wi}^2/L^2`$, first order in $`\Delta t/\lambda`$.*
 
 ![Re 100 Wi 0.5 res 40 forces for every stress scheme](images/re100_wi05_r40_forces.png)
 
