@@ -167,14 +167,26 @@ Notch at $`\eta_{bg}V = 5\times10^{23}`$ Pa·s·mm/yr, $`\phi = 30°`$, $`C = 10
   | 0.01 | 4.28 | 0.78 |
   | 0.05 | 4.18 | 0.23 |
 
-  Once $`l`$ has fixed the width, rate strengthening only flattens the contrast across the band. This is the linearised picture: $`\xi`$ adds the modulus $`2\xi\eta_{bg}`$ at every wavelength, $`\beta`$ only below $`l`$. Below the threshold the two add: $`\beta`$ = 0.05 fails at refinement 3, but with $`\xi`$ = 0.01 it converges, with a short-wave modulus $`(\beta + 2\xi)\eta_{bg}`$ = 0.07 η_bg. $`\xi`$ alone never regularises, because it has no length.
+  Once $`l`$ has fixed the width, rate strengthening only flattens the contrast across the band. This is the linearised picture: $`\xi`$ adds the modulus $`2\xi\eta_{bg}`$ at every wavelength, $`\beta`$ only below $`l`$. Below the threshold the two add: $`\beta`$ = 0.05 fails at refinement 3, but with $`\xi`$ = 0.01 it converges. $`\xi`$ alone never regularises, because it has no length. The map below shows that $`\xi`$ counts for more than its share of $`\beta + 2\xi`$.
+- **Which parameters are needed: the $`\beta`$–$`\xi`$ map.** 32 runs at refinement 3, exact Newton:
+
+  ![beta-xi map](images/notch-length-scale-beta-xi-map.png)
+
+  - **$`\xi`$ is not needed for convergence.** With $`\xi = 0`$ every $`\beta \ge 0.06`$ converges at $`l`$ = 1 km, and every $`\beta \ge 0.08`$ at $`l`$ = 0.5 km. The threshold in $`\beta`$ rises as $`l`$ falls: a narrower band needs a stiffer micro-continuum.
+  - **A little $`\xi`$ removes the threshold.** $`\xi`$ = 0.005 makes every $`\beta \ge 0.06`$ converge at $`l`$ = 0.5 km; $`\xi`$ = 0.02 gives 5 Newton steps in every cell.
+  - **$`\xi`$ is worth more than 2ξ of $`\beta`$.** At $`l`$ = 0.5 km, (β, ξ) = (0.06, 0.005) converges in 12 steps while (0.07, 0) diverges, though both have $`\beta + 2\xi`$ = 0.07. So $`(\beta + 2\xi)`$ is not the controlling combination. In the linearised picture, $`\xi`$ also stiffens the long wavelengths, where $`\beta`$'s coupling vanishes ($`\hat s \to 0`$ for $`kl \ll 1`$). Newton's difficulties are evidently not confined to modes shorter than $`l`$.
+  - **Width: $`l`$ first, then $`\beta`$, then $`\xi`$.** At β = 0.1, $`l`$ = 1 km, ξ = 0 → 0.02 changes $`W`$ by 1%. Near the threshold, $`\xi`$ widens the band by 11% at $`l`$ = 1 km and 16% at 0.5 km.
+  - **$`\xi`$ lowers the peak** by a factor of 2–3 between 0 and 0.02, in every row.
+  - **The strength shift stays moderate.** The largest $`H\chi`$ is at most 1.0 $`C`$, and the yield floor is never approached.
+
+  **In practice:** to leave the band intensity alone, use $`\xi = 0`$ with $`\beta`$ just above the threshold for the chosen $`l`$. Adding $`\xi \approx`$ 0.005–0.01 halves the Newton steps near the threshold, at under 10% in $`W`$ and 20–40% in the peak. Caveat: these are refinement-3 numbers, and near the threshold $`W`$ still moved with $`h`$ at coarser refinements, so the low-β cells need a refinement-4 check.
 - **Cosserat:** $`l`$ sets the width there too (4.45 km at 0.5 km, 4.93 km at 1 km). The width is insensitive to $`c`$ (0.5 or 1), to the degree of $`\omega`$, and to $`\xi`$, which again only lowers the peak (0.30 → 0.24 at ξ = 0.01). $`c \to 0`$ recovers the plain problem continuously. **At the same $`l`$, Cosserat bands are only about 15% wider than micromorphic ones, but about 4× weaker in peak strain rate:** diffuse shear zones rather than sharp bands. (An earlier version of this page said "twice as wide"; that came from the horizontal-cut estimator and is withdrawn.)
 
 ## What fails and what is open
 
 - **Too weak a coupling fails like no coupling.** At $`\beta`$ = 0.01 the coupled and plain solves stall at the same residual. At $`\beta`$ = 0.05 and $`\xi = 0`$, refinement 3 stalls with the line search failing.
 - **Width estimators that cut the support are noisy.** The horizontal cuts cross both limbs low down; the vertical equivalent width stops at 10% of the peak. Both jitter by ±0.5 km on these tailed profiles. The integral width above replaces them.
-- **Refinement 4 is slow serially**: 5 Newton steps at about 80 minutes each on the loaded campaign machine. $`l`$ = 0.25 and 0.5 km are still running. Parallel runs agree with serial at np = 2 (same Newton count, widths to 9 digits); the np = 4 check and refinement 5 (about 2.2M dofs) are queued.
+- **Refinement 4 is slow serially**: 5 Newton steps at about 80 minutes each on the loaded campaign machine. $`l`$ = 0.5 km has converged ($`W`$ = 3.39 km against 3.40 at refinement 3, 5 Newton steps). At $`l`$ = 0.25 km the FMG-preconditioned Krylov solve needs more than 100 iterations per Newton step, against 30–40 at $`l`$ = 1 km. That run is going with inexact Newton. Parallel runs agree with serial at np = 2 (same Newton count, widths to 9 digits); the np = 4 check and refinement 5 (about 2.2M dofs) are queued.
 - **Not yet done:** coupled fields at np ≥ 3 on the notch itself (the unit tests pass at np = 3); FMG with a multi-component coupled field (3-D Cosserat); a log-strain-rate micromorphic field (smoothing $`\log e`$ lowers the contrast but changes the energy, so it is a different model, to be tested as a variant); other $`\eta_{bg}V`$ points and friction angles.
 - **Found on the way:** `uw.function.evaluate` on a rebuilt model mixes non-dimensional and dimensional terms (negative $`\dot\varepsilon_{II}`$ at nodes, $`C_{\mathrm{eff}}`$ in Pa/s). The floor check therefore uses saved nodal arrays.
 
@@ -184,12 +196,13 @@ The ingredients a paper needs (@bknight):
 1. The monolithic coupled-field formulation and its Newton/FMG behaviour, including grid sequencing.
 2. The linearised argument: micromorphic coupling = rate strengthening restricted to modes shorter than $`l`$; $`\xi`$ = the same at all wavelengths. This explains why $`\xi`$ never gave a length and $`\beta`$ does.
 3. Mesh independence on the notch, by integral width and peak strain rate, to refinement 4 (5 for the final word).
-4. What sets the band: $`l`$ sets the width (saturating where the notch geometry takes over), $`\beta`$ must clear a threshold and then widens the band slightly, and $`\xi`$ sets the intensity, not the width. Below the threshold $`\beta`$ and $`\xi`$ add as $`\beta + 2\xi`$.
+4. What sets the band: $`l`$ sets the width (saturating where the notch geometry takes over), $`\beta`$ must clear a threshold and then widens the band slightly, and $`\xi`$ sets the intensity, not the width. $`\xi`$ is optional, and a small amount of it buys Newton robustness out of proportion to its modulus.
 5. Micromorphic against Cosserat: both regularise. At the same $`l`$ the Cosserat bands are about 15% wider and about 4× weaker in peak strain rate. Their width is insensitive to $`c`$ and $`\xi`$.
 
-Still needed: the $`\beta`$ threshold mapped against $`\xi`$ and against the softening modulus; the saturation of $`W(l)`$ against the notch size (a wider notch should lift the plateau); other $`\eta_{bg}V`$ and $`\phi`$; refinement 5 in parallel.
+Still needed: the $`\beta`$ threshold against the softening modulus, and the low-β cells of the map at refinement 4; the saturation of $`W(l)`$ against the notch size (a wider notch should lift the plateau); other $`\eta_{bg}V`$ and $`\phi`$; refinement 5 in parallel.
 
 ## History
 
 - 2026-10-09 — created, from the overnight Hyperion campaign (2026-10-08/09) and Louis's choice of the micromorphic model as the default regularisation. The dead ends of the earlier attempts are on [[Spiegelman notch campaign 2026]] and in the campaign `HANDOFF.md`.
 - 2026-10-09 — refinement 4 converges (W and peak within 1% of refinement 3); integral width replaces the cut-off estimators; ξ sets the intensity, not the width; the Cosserat "twice as wide" withdrawn (an estimator artefact): about 15% wider, 4× weaker.
+- 2026-10-09 — the β–ξ map at refinement 3: ξ is optional, the β threshold rises as l falls, and ξ counts for more than β + 2ξ suggests; refinement 4 at l = 0.5 km.
