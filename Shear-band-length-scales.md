@@ -130,20 +130,20 @@ Notch at $`\eta_{bg}V = 5\times10^{23}`$ Pa·s·mm/yr, $`\phi = 30°`$, $`C = 10
 
 **Mesh independence.** Cells are $`W`$ (km) / peak over background; $`\xi = 0`$.
 
-| model | ref 1 | ref 2 | ref 3 | ref 4 |
-|---|---|---|---|---|
-| micromorphic β = 0.1, l = 0.25 km | 3.55 / 1.77 | 2.59 / 2.66 | 2.45 / 2.72 | |
-| micromorphic β = 0.1, l = 0.5 km | 3.82 / 1.39 | 3.45 / 1.74 | 3.40 / 1.80 | |
-| micromorphic β = 0.1, l = 1 km | 4.28 / 0.97 | 4.27 / 1.13 | 4.26 / 1.17 | **4.26 / 1.18** |
-| micromorphic β = 0.1, l = 2 km | 4.10 / 0.72 | 4.36 / 0.75 | 4.49 / 0.76 | **4.52 / 0.76** |
-| micromorphic β = 0.2, l = 1 km | 4.58 / 0.63 | 4.64 / 0.69 | 4.67 / 0.71 | |
-| Cosserat c = 1, l = 0.5 km | | 4.42 / 0.73 | 4.45 / 0.74 | |
-| Cosserat c = 1, l = 1 km | 4.89 / 0.27 | 4.91 / 0.29 | 4.93 / 0.30 | |
+| model | ref 1 | ref 2 | ref 3 | ref 4 | ref 5 |
+|---|---|---|---|---|---|
+| micromorphic β = 0.1, l = 0.25 km | 3.55 / 1.77 | 2.59 / 2.66 | 2.45 / 2.72 | **2.44 / 2.77** | |
+| micromorphic β = 0.1, l = 0.5 km | 3.82 / 1.39 | 3.45 / 1.74 | 3.40 / 1.80 | **3.39 / 1.82** | **3.39 / 1.83** |
+| micromorphic β = 0.1, l = 1 km | 4.28 / 0.97 | 4.27 / 1.13 | 4.26 / 1.17 | **4.26 / 1.18** | **4.26 / 1.18** |
+| micromorphic β = 0.1, l = 2 km | 4.10 / 0.72 | 4.36 / 0.75 | 4.49 / 0.76 | **4.52 / 0.76** | |
+| micromorphic β = 0.2, l = 1 km | 4.58 / 0.63 | 4.64 / 0.69 | 4.67 / 0.71 | | |
+| Cosserat c = 1, l = 0.5 km | | 4.42 / 0.73 | 4.45 / 0.74 | | |
+| Cosserat c = 1, l = 1 km | 4.89 / 0.27 | 4.91 / 0.29 | 4.93 / 0.30 | | |
 
-- From refinement 3 to 4, $`W`$ and the peak change by under 1%.
+- From refinement 3 to 4, and from 4 to 5 ($`h_{\min}`$ = 11 m), $`W`$ and the peak change by under 1%.
 - From 2 to 3 they change by 0–4% in every (β, l) pair. Without a length scale the peak would roughly double with each refinement, and $`W \propto \sqrt h`$.
 - Refinement 1 is under-resolved: its peak is 15–35% low.
-- Newton takes 5 steps at refinement 4, on tight FMG and grid-sequenced from refinement 3.
+- Newton takes 5 steps at refinements 4 and 5, on tight FMG and grid-sequenced from the level below. The Krylov count per Newton step does not grow with refinement: 37–39 at refinement 4, 24–47 at refinement 5 on 16 ranks. Refinement 5 took 74 and 92 minutes at $`l`$ = 1 and 0.5 km.
 
 **The residual-strength floor never engages.** The yield argument is bounded below by $`C + p\sin\phi - H\chi`$ (since $`e \ge 0`$ and $`C_{\mathrm{eff}} \ge C`$). That bound stays 24–68× above $`s_{\min}`$ in every run, even though $`H\chi`$ reaches 0.4–1.7 $`C`$. The micromorphic shift is first order, but it does not drive the yield stress to its floor.
 
@@ -186,7 +186,8 @@ Notch at $`\eta_{bg}V = 5\times10^{23}`$ Pa·s·mm/yr, $`\phi = 30°`$, $`C = 10
 
 - **Too weak a coupling fails like no coupling.** At $`\beta`$ = 0.01 the coupled and plain solves stall at the same residual. At $`\beta`$ = 0.05 and $`\xi = 0`$, refinement 3 stalls with the line search failing.
 - **Width estimators that cut the support are noisy.** The horizontal cuts cross both limbs low down; the vertical equivalent width stops at 10% of the peak. Both jitter by ±0.5 km on these tailed profiles. The integral width above replaces them.
-- **Refinement 4 is slow serially**: 5 Newton steps at about 80 minutes each on the loaded campaign machine. $`l`$ = 0.5 km has converged ($`W`$ = 3.39 km against 3.40 at refinement 3, 5 Newton steps). At $`l`$ = 0.25 km the FMG-preconditioned Krylov solve needs more than 100 iterations per Newton step, against 30–40 at $`l`$ = 1 km. That run is going with inexact Newton. Parallel runs agree with serial at np = 2 (same Newton count, widths to 9 digits); the np = 4 check and refinement 5 (about 2.2M dofs) are queued.
+- **Small $`l`$ is expensive for the preconditioner.** At $`l`$ = 0.25 km the FMG-preconditioned Krylov solve needs more than 100 iterations per Newton step and stagnates near 3e-8 relative, against 30–40 at $`l`$ = 1 km. Inexact Newton (Eisenstat–Walker) converges it at refinement 4 in 13 steps.
+- **Parallel:** np = 2 and np = 4 agree with serial (same Newton count, widths to 1e-9); refinement 5 ran at np = 16.
 - **Not yet done:** coupled fields at np ≥ 3 on the notch itself (the unit tests pass at np = 3); FMG with a multi-component coupled field (3-D Cosserat); a log-strain-rate micromorphic field (smoothing $`\log e`$ lowers the contrast but changes the energy, so it is a different model, to be tested as a variant); other $`\eta_{bg}V`$ points and friction angles.
 - **Found on the way:** `uw.function.evaluate` on a rebuilt model mixes non-dimensional and dimensional terms (negative $`\dot\varepsilon_{II}`$ at nodes, $`C_{\mathrm{eff}}`$ in Pa/s). The floor check therefore uses saved nodal arrays.
 
@@ -195,11 +196,11 @@ Notch at $`\eta_{bg}V = 5\times10^{23}`$ Pa·s·mm/yr, $`\phi = 30°`$, $`C = 10
 The ingredients a paper needs (@bknight):
 1. The monolithic coupled-field formulation and its Newton/FMG behaviour, including grid sequencing.
 2. The linearised argument: micromorphic coupling = rate strengthening restricted to modes shorter than $`l`$; $`\xi`$ = the same at all wavelengths. This explains why $`\xi`$ never gave a length and $`\beta`$ does.
-3. Mesh independence on the notch, by integral width and peak strain rate, to refinement 4 (5 for the final word).
+3. Mesh independence on the notch, by integral width and peak strain rate, through refinement 5.
 4. What sets the band: $`l`$ sets the width (sublinearly; whether the notch caps it needs a far-field background), $`\beta`$ must clear a threshold and then widens the band slightly, and $`\xi`$ sets the intensity, not the width. $`\xi`$ is optional, and a small amount of it buys Newton robustness out of proportion to its modulus.
 5. Micromorphic against Cosserat: both regularise. At the same $`l`$ the Cosserat bands are about 15% wider and about 4× weaker in peak strain rate. Their width is insensitive to $`c`$ and $`\xi`$.
 
-Still needed: the $`\beta`$ threshold against the softening modulus, and the low-β cells of the map at refinement 4; the saturation of $`W(l)`$ against the notch size (a wider notch should lift the plateau); other $`\eta_{bg}V`$ and $`\phi`$; refinement 5 in parallel.
+Still needed: the $`\beta`$ threshold against the softening modulus, and the low-β cells of the map at refinement 4; the saturation of $`W(l)`$ against the notch size (a wider notch should lift the plateau); other $`\eta_{bg}V`$ and $`\phi`$.
 
 ## History
 
@@ -207,3 +208,4 @@ Still needed: the $`\beta`$ threshold against the softening modulus, and the low
 - 2026-10-09 — refinement 4 converges (W and peak within 1% of refinement 3); integral width replaces the cut-off estimators; ξ sets the intensity, not the width; the Cosserat "twice as wide" withdrawn (an estimator artefact): about 15% wider, 4× weaker.
 - 2026-10-09 — the β–ξ map at refinement 3: ξ is optional, the β threshold rises as l falls, and ξ counts for more than β + 2ξ suggests; refinement 4 at l = 0.5 km.
 - 2026-10-09 — the W(l) plateau is partly the width estimator's background; refinement 3 → 4 unchanged.
+- 2026-10-10 — refinement 5 at np = 16 (l = 1 and 0.5 km): W and the peak unchanged from refinement 4; refinement 4 at l = 0.25 km.
