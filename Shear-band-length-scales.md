@@ -108,9 +108,23 @@ Notch at $`\eta_{bg}V = 5\times10^{23}`$ Pa·s·mm/yr, $`\phi = 30°`$, $`C = 10
 
 *Micromorphic, β = 0.1, ξ = 0. Rows: l = 0.25, 0.5, 1, 2 km. Columns: refinements 1–3. Refinement 1 facets the band edges; at refinements 2 and 3 the bands look the same, and they widen with l.*
 
-![Profiles across a band, peak and width against h](images/notch-length-scale-profiles.png)
+**Refinements 1–5** ($`h_{\min}`$ = 172, 86, 43, 21, 11 m; β = 0.1, ξ = 0; rendered from the saved runs, no re-solve):
 
-*Vertical cuts through the right limb at x = 15 km. (a) l = 1 km at refinements 1–3; (b) refinement 3 at l = 0.25–2 km; (c) the peak strain rate over the far-field background against h; (d) the equivalent width against h (noisy: see below).*
+![Strain-rate maps, refinements 3-5](images/notch-length-scale-refinement-maps.png)
+
+*$`\log_{10}\dot\varepsilon_{II}`$ at refinements 3, 4, 5 (columns), l = 1 and 0.5 km (rows), on one colour scale covering every panel. A few vertices at the weak inclusion's corners evaluate to $`\dot\varepsilon_{II} \le 0`$ on the rebuilt model and are drawn grey.*
+
+![The left band with the mesh](images/notch-length-scale-refinement-zoom.png)
+
+*An 8 km window on the left band at x = −15 km, with the mesh. The elements crossing the band are 530, 265 and 132 m: 9, 18 and 35 cells across W at l = 1 km. $`h_{\min}`$ is reached only at the notch tip.*
+
+![Profiles across the left band, refinements 1-5](images/notch-length-scale-refinement-profiles.png)
+
+*$`\dot\varepsilon_{II}`$ over the far-field background on the cut x = −15 km. Refinement 1 is under-resolved; refinements 2–5 lie on one curve.*
+
+![W and peak against h](images/notch-length-scale-width-peak-vs-h.png)
+
+*Integral width (background = median outside ±9 km of the peak) and peak over that background, against $`h_{\min}`$, for every $`l`$. At l = 2 km this background is noisy for the peak, because the broad band leaves only a few km of the cut outside the window.*
 
 **What converges where** (ξ = 0 unless stated; ✓ = converged, ✗ = failed):
 
@@ -209,3 +223,4 @@ Still needed: the $`\beta`$ threshold against the softening modulus, and the low
 - 2026-10-09 — the β–ξ map at refinement 3: ξ is optional, the β threshold rises as l falls, and ξ counts for more than β + 2ξ suggests; refinement 4 at l = 0.5 km.
 - 2026-10-09 — the W(l) plateau is partly the width estimator's background; refinement 3 → 4 unchanged.
 - 2026-10-10 — refinement 5 at np = 16 (l = 1 and 0.5 km): W and the peak unchanged from refinement 4; refinement 4 at l = 0.25 km.
+- 2026-10-10 — figures for refinements 1–5 (maps, mesh zoom, profiles, W and peak against h with the current estimator) replace the refinement 1–3 profile figure, whose width panel used the old cut-off estimator.
