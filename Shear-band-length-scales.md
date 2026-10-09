@@ -119,42 +119,62 @@ Notch at $`\eta_{bg}V = 5\times10^{23}`$ Pa·s·mm/yr, $`\phi = 30°`$, $`C = 10
 | no length scale (exact Newton) | ✗ (ξ = 0); ✓ (ξ = 0.01) | ✗ (ξ = 0.01) | ✗ (any route, ξ ≤ 0.01) |
 | micromorphic β = 0.01 | ✗ | ✗ | ✗ |
 | micromorphic β = 0.05 | ✓ | ✓ | ✗ (✓ with ξ = 0.01) |
-| micromorphic β = 0.1, l = 0.25–2 km | ✓ | ✓ | ✓ (5–12 steps) |
+| micromorphic β = 0.1, l = 0.25–2 km | ✓ | ✓ | ✓ (5–12 steps); ref 4 ✓ (5 steps) at l = 1, 2 km |
 | micromorphic β = 0.2, l = 0.5, 1 km | ✓ | ✓ | ✓ |
 | Cosserat c = 1, l = 0.5, 1 km | ✓ | ✓ | ✓ (4–5 steps) |
 
-**Mesh independence.**
-- The peak strain rate over the background changes by 0–3% from refinement 2 to 3, in every (β, l) pair; without a length scale it would roughly double.
-- The profile shape converges (figure (a)).
-- Refinement 1 is under-resolved: its peak is 15–35% low.
+**The width measure.** The band width is the *integral width*: on a vertical cut through one limb, the area of $`\dot\varepsilon_{II}`$ above the far-field background within ±6 km of the peak, divided by the peak height, times $`\cos 37.5°`$ for the width normal to the band; then the median over 8 cuts at $`|x|`$ = 12–21 km.
+- It needs no support cut-off.
+- The equivalent width used earlier stops its support at 10% of the peak. On these profiles, which have a long tail on the upper side, that cut-off moved by ±0.5 km between limbs and refinements.
+- The spread between the 8 cuts (0.4–1.3 km) is real: each limb widens toward the surface.
 
-**The width.**
-- At β = 0.1 the converged peak falls by 1.51–1.54× per doubling of $`l`$: peak $`\propto l^{-0.62}`$.
-- At $`l`$ = 1 km it falls by 1.54–1.65× per doubling of $`\beta`$: peak $`\propto \beta^{-0.7}`$.
-- The equivalent width from vertical cuts grows with $`l`$: 2.2, 3.0, 3.2, 4.0 km at $`l`$ = 0.25–2 km. But that estimator jitters by about ±0.5 km, because each band has a long tail on its upper side and the width depends on where the estimator cuts the support. The peak is the robust measure.
-- Cosserat bands are wider, about 4 km at $`l`$ = 1 km and 3.5 km at 0.5 km, and insensitive to $`c`$ (±10% for $`c`$ = 0.5–1), to $`\xi`$ and to the degree of $`\omega`$.
+**Mesh independence.** Cells are $`W`$ (km) / peak over background; $`\xi = 0`$.
+
+| model | ref 1 | ref 2 | ref 3 | ref 4 |
+|---|---|---|---|---|
+| micromorphic β = 0.1, l = 0.25 km | 3.55 / 1.77 | 2.59 / 2.66 | 2.45 / 2.72 | |
+| micromorphic β = 0.1, l = 0.5 km | 3.82 / 1.39 | 3.45 / 1.74 | 3.40 / 1.80 | |
+| micromorphic β = 0.1, l = 1 km | 4.28 / 0.97 | 4.27 / 1.13 | 4.26 / 1.17 | **4.26 / 1.18** |
+| micromorphic β = 0.1, l = 2 km | 4.10 / 0.72 | 4.36 / 0.75 | 4.49 / 0.76 | **4.52 / 0.76** |
+| micromorphic β = 0.2, l = 1 km | 4.58 / 0.63 | 4.64 / 0.69 | 4.67 / 0.71 | |
+| Cosserat c = 1, l = 0.5 km | | 4.42 / 0.73 | 4.45 / 0.74 | |
+| Cosserat c = 1, l = 1 km | 4.89 / 0.27 | 4.91 / 0.29 | 4.93 / 0.30 | |
+
+- From refinement 3 to 4, $`W`$ and the peak change by under 1%.
+- From 2 to 3 they change by 0–4% in every (β, l) pair. Without a length scale the peak would roughly double with each refinement, and $`W \propto \sqrt h`$.
+- Refinement 1 is under-resolved: its peak is 15–35% low.
+- Newton takes 5 steps at refinement 4, on tight FMG and grid-sequenced from refinement 3.
 
 **The residual-strength floor never engages.** The yield argument is bounded below by $`C + p\sin\phi - H\chi`$ (since $`e \ge 0`$ and $`C_{\mathrm{eff}} \ge C`$). That bound stays 24–68× above $`s_{\min}`$ in every run, even though $`H\chi`$ reaches 0.4–1.7 $`C`$. The micromorphic shift is first order, but it does not drive the yield stress to its floor.
 
 ## How the parameters act
 
-- **$`l`$ sets the band.** It is the only length. The peak scales as $`l^{-0.62}`$ rather than the $`l^{-1}`$ a band exactly $`l`$ wide would give: the band has a structure of its own (an asymmetric profile with an upper tail, set by the notch geometry and the yield law) on top of $`l`$. It must be resolved: refinement 1 ($`h_{\min}`$ = 172 m) is under-resolved even at $`l`$ = 2 km, while refinements 2 and 3 agree for every $`l`$ down to 0.25 km. Our rule of thumb so far is $`l/h_{\min} \gtrsim 3`$; the bound is not yet measured.
+- **$`l`$ sets the width.** At refinement 3, β = 0.1: $`W`$ = 2.45, 3.40, 4.26, 4.49 km at $`l`$ = 0.25, 0.5, 1, 2 km.
+  - $`W`$ rises steeply up to $`l \approx 1`$ km and then nearly saturates: at large $`l`$ the notch geometry, not $`l`$, bounds the band. Over $`l`$ = 0.25–1 km, $`W \approx 2 + 2.3\,l`$ km roughly. That is not proportional to $`l`$: the band has a structure set by the notch and the yield law on which $`l`$ acts.
+  - The peak falls about 1.5× per doubling of $`l`$.
+  - $`l`$ must be resolved: refinement 1 ($`h_{\min}`$ = 172 m) is under-resolved at every $`l`$, while refinements 2–4 agree down to $`l`$ = 0.25 km.
 - **$`\beta`$ is the short-wave rate-strengthening modulus.** It must exceed a threshold to regularise without $`\xi`$:
-  - $`\beta`$ = 0.01 does nothing measurable (the shift peaks at 0.2 $`C`$);
+  - $`\beta`$ = 0.01 does nothing measurable;
   - 0.05 converges at refinements 1–2 but not 3;
   - 0.1 and 0.2 converge everywhere.
 
-  The handoff estimate $`H \sim \tau_y/e_{\mathrm{band}} \approx 0.02\,\eta_{bg}`$ for the softening modulus puts the threshold at a few times that. Larger $`\beta`$ widens the band (peak $`\propto \beta^{-0.7}`$) and raises the yield stress near the band by up to 1.7 $`C`$. $`\beta`$ is therefore a physical parameter, not a numerical knob. Gradient plasticity predicts $`W \sim l\sqrt{H/|h_w|}`$, i.e. peak $`\propto l^{-1}\beta^{-1/2}`$; we see exponents of that kind but not those values.
-- **$`\xi`$ adds to $`\beta`$ for short modes and acts alone for long ones.**
-  - $`\beta = 0.05`$ fails at refinement 3, but $`\beta = 0.05`$ with $`\xi = 0.01`$ converges: a short-wave modulus $`(\beta + 2\xi)\eta_{bg}`$ = 0.07 η_bg, on the right side of the threshold.
-  - With $`\beta`$ = 0.1 already above the threshold, $`\xi`$ is not needed. Whether $`\xi`$ still changes the band once $`\beta`$ is above the threshold is being measured ($`\xi`$ = 0.01 and 0.05 at $`\beta`$ = 0.1, $`l`$ = 1 km, refinements 2–3).
-- **Cosserat $`c`$** sets how strongly $`\omega`$ follows the spin. The band width is insensitive to it over 0.5–1; $`c \to 0`$ recovers the plain problem continuously. $`\xi`$ has no measurable effect on the Cosserat band.
+  Above the threshold, a larger $`\beta`$ widens the band a little ($`W`$ = 4.26 → 4.67 km for β = 0.1 → 0.2 at $`l`$ = 1 km) and lowers the peak (1.17 → 0.71). It raises the yield stress near the band by up to 1.7 $`C`$, so $`\beta`$ is a physical parameter, not a numerical knob. The softening modulus estimated in the campaign handoff, $`\tau_y/e_{\mathrm{band}} \approx 0.02\,\eta_{bg}`$, puts the threshold at a few times that.
+- **$`\xi`$ sets the intensity, not the width.** At β = 0.1, $`l`$ = 1 km, refinement 3:
+
+  | ξ | W (km) | peak |
+  |---|---|---|
+  | 0 | 4.26 | 1.17 |
+  | 0.01 | 4.28 | 0.78 |
+  | 0.05 | 4.18 | 0.23 |
+
+  Once $`l`$ has fixed the width, rate strengthening only flattens the contrast across the band. This is the linearised picture: $`\xi`$ adds the modulus $`2\xi\eta_{bg}`$ at every wavelength, $`\beta`$ only below $`l`$. Below the threshold the two add: $`\beta`$ = 0.05 fails at refinement 3, but with $`\xi`$ = 0.01 it converges, with a short-wave modulus $`(\beta + 2\xi)\eta_{bg}`$ = 0.07 η_bg. $`\xi`$ alone never regularises, because it has no length.
+- **Cosserat:** $`l`$ sets the width there too (4.45 km at 0.5 km, 4.93 km at 1 km). The width is insensitive to $`c`$ (0.5 or 1), to the degree of $`\omega`$, and to $`\xi`$, which again only lowers the peak (0.30 → 0.24 at ξ = 0.01). $`c \to 0`$ recovers the plain problem continuously. **At the same $`l`$, Cosserat bands are only about 15% wider than micromorphic ones, but about 4× weaker in peak strain rate:** diffuse shear zones rather than sharp bands. (An earlier version of this page said "twice as wide"; that came from the horizontal-cut estimator and is withdrawn.)
 
 ## What fails and what is open
 
 - **Too weak a coupling fails like no coupling.** At $`\beta`$ = 0.01 the coupled and plain solves stall at the same residual. At $`\beta`$ = 0.05 and $`\xi = 0`$, refinement 3 stalls with the line search failing.
-- **The width estimator.** Both the horizontal cuts (they cross both limbs low down) and the vertical cuts (the support cut-off on a tailed profile) are noisy at ±0.5 km. A fitted profile, or the second moment of $`\dot\varepsilon_{II}`$ across the band, would be a better width for a paper.
-- **Refinement 4** runs on tight FMG (Krylov counts flat), but each Newton step costs about 80 minutes on the loaded campaign machine, single core. It is still running.
+- **Width estimators that cut the support are noisy.** The horizontal cuts cross both limbs low down; the vertical equivalent width stops at 10% of the peak. Both jitter by ±0.5 km on these tailed profiles. The integral width above replaces them.
+- **Refinement 4 is slow serially**: 5 Newton steps at about 80 minutes each on the loaded campaign machine. $`l`$ = 0.25 and 0.5 km are still running. Parallel runs agree with serial at np = 2 (same Newton count, widths to 9 digits); the np = 4 check and refinement 5 (about 2.2M dofs) are queued.
 - **Not yet done:** coupled fields at np ≥ 3 on the notch itself (the unit tests pass at np = 3); FMG with a multi-component coupled field (3-D Cosserat); a log-strain-rate micromorphic field (smoothing $`\log e`$ lowers the contrast but changes the energy, so it is a different model, to be tested as a variant); other $`\eta_{bg}V`$ points and friction angles.
 - **Found on the way:** `uw.function.evaluate` on a rebuilt model mixes non-dimensional and dimensional terms (negative $`\dot\varepsilon_{II}`$ at nodes, $`C_{\mathrm{eff}}`$ in Pa/s). The floor check therefore uses saved nodal arrays.
 
@@ -163,12 +183,13 @@ Notch at $`\eta_{bg}V = 5\times10^{23}`$ Pa·s·mm/yr, $`\phi = 30°`$, $`C = 10
 The ingredients a paper needs (@bknight):
 1. The monolithic coupled-field formulation and its Newton/FMG behaviour, including grid sequencing.
 2. The linearised argument: micromorphic coupling = rate strengthening restricted to modes shorter than $`l`$; $`\xi`$ = the same at all wavelengths. This explains why $`\xi`$ never gave a length and $`\beta`$ does.
-3. Mesh independence on the notch, measured by peak strain rate and profile shape, with refinement 4 to close it.
-4. The scaling of the band with $`l`$ and $`\beta`$ (measured exponents −0.62 and −0.7 against the gradient-plasticity −1 and −½), and the $`\beta`$ threshold in terms of $`\beta + 2\xi`$.
-5. Micromorphic against Cosserat: both regularise. Cosserat bands are about twice as wide at the same $`l`$, and their width is insensitive to $`c`$ and $`\xi`$.
+3. Mesh independence on the notch, by integral width and peak strain rate, to refinement 4 (5 for the final word).
+4. What sets the band: $`l`$ sets the width (saturating where the notch geometry takes over), $`\beta`$ must clear a threshold and then widens the band slightly, and $`\xi`$ sets the intensity, not the width. Below the threshold $`\beta`$ and $`\xi`$ add as $`\beta + 2\xi`$.
+5. Micromorphic against Cosserat: both regularise. At the same $`l`$ the Cosserat bands are about 15% wider and about 4× weaker in peak strain rate. Their width is insensitive to $`c`$ and $`\xi`$.
 
-Still needed: a robust width measure, the $`\beta`$ threshold mapped against $`\xi`$ and against the softening modulus, other $`\eta_{bg}V`$ and $`\phi`$, refinement 4, and a parallel run.
+Still needed: the $`\beta`$ threshold mapped against $`\xi`$ and against the softening modulus; the saturation of $`W(l)`$ against the notch size (a wider notch should lift the plateau); other $`\eta_{bg}V`$ and $`\phi`$; refinement 5 in parallel.
 
 ## History
 
 - 2026-10-09 — created, from the overnight Hyperion campaign (2026-10-08/09) and Louis's choice of the micromorphic model as the default regularisation. The dead ends of the earlier attempts are on [[Spiegelman notch campaign 2026]] and in the campaign `HANDOFF.md`.
+- 2026-10-09 — refinement 4 converges (W and peak within 1% of refinement 3); integral width replaces the cut-off estimators; ξ sets the intensity, not the width; the Cosserat "twice as wide" withdrawn (an estimator artefact): about 15% wider, 4× weaker.
