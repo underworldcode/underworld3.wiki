@@ -173,8 +173,26 @@ Band width $`W`$ (km), β = 0.1. $`W`$ is the area of $`\dot\varepsilon_{II}`$ a
 | 2 | 5.42 | 5.44 | | 5 |
 
 - The peak strain rate changes by under 1% between refinements 4 and 5.
-- FMG takes 24–47 Krylov iterations per Newton step at refinements 4 and 5, the same as at refinements 1–3.
 - The yield-stress floor is never reached.
+
+### Multigrid cost: flat where the length is resolved
+
+Krylov iterations per Newton step (median / max), with every linear solve tight to $`10^{-8}`$:
+- $`h`$ is the element crossing the band at x = −15 km: 2.1, 1.1, 0.53, 0.27 and 0.13 km at refinements 1–5;
+- refinements 1–3 start cold from the viscous seed;
+- refinements 4–5 are grid-sequenced, so their steps are fewer and easier.
+
+| model | ref 1 | ref 2 | ref 3 | ref 4 | ref 5 |
+|---|---|---|---|---|---|
+| micromorphic $`\ell`$ = 2 km | 34/36 | 36/37 | 34/38 | 27/37 | |
+| micromorphic $`\ell`$ = 1 km | 36/37 | 36/44 | 36/43 | 27/39 | 32/38 |
+| micromorphic $`\ell`$ = 0.5 km | 39/43 | 49/64 | 54/88 | 33/51 | 37/47 |
+| micromorphic $`\ell`$ = 0.25 km | 43/52 | 63/188 | stagnates | inexact Newton only | |
+| Cosserat $`\ell`$ = 1 km | 36/36 | 34/36 | 34/35 | | |
+| Cosserat $`\ell`$ = 0.5 km | 35/37 | 36/37 | 35/36 | | |
+| no length scale, $`\xi`$ = 0.03 | 35/38 | 47/50 | linear solve fails | | |
+
+Where the band is resolved on the coarse multigrid levels, the cost per Newton step does not change with refinement. That holds for micromorphic $`\ell \ge`$ 1 km and for Cosserat. It grows as the band approaches the coarse-level element size (micromorphic $`\ell`$ = 0.5 and 0.25 km). Without a length scale, the band shrinks with $`h`$ and the linear solve fails at refinement 3: 36, then 226, then 500 iterations, ending in `DIVERGED_LINEAR_SOLVE`.
 
 ### What the parameters do
 
@@ -219,3 +237,4 @@ The longer account of the unregularised problem is on [[Spiegelman notch campaig
 - 2026-10-09: created from the overnight campaign on Hyperion (2026-10-08/09). The micromorphic model was chosen as the default regularisation.
 - 2026-10-09/10: refinements 4 and 5 (16 ranks); the width is unchanged through refinement 5. The band-width estimator was settled as the integral width with a far-field background.
 - 2026-10-10: page re-planned around the formulations and examples. The running analysis moved to `REPORT.md` in uw3-campaigns.
+- 2026-10-10: multigrid cost against refinement, with and without a length scale.
