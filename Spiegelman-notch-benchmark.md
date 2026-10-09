@@ -38,6 +38,11 @@ We claim the reference behaviour and its cause, and converged sharp-law states o
 
 The width-versus-h scan at fixed ξ (ref 1/2/3, Gaussian-fit widths, the Duretz 2019 protocol), then band angles against the Coulomb value on the regularised problem.
 
+## Regularised with a length scale
+
+The micromorphic and Cosserat continua on [[Shear-band length scales]] converge on this benchmark at refinement 3 with no rate strengthening, and the band's peak strain rate stops changing with h. That is where the length-scale work lives; this page keeps the benchmark as posed.
+
 ## History
 
 - 2026-10-05 — created, from the row first placed on [[Benchmarks]]; one page per benchmark type.
+- 2026-10-09 — link to [[Shear-band length scales]], the regularised notch.
