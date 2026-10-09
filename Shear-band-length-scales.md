@@ -161,7 +161,7 @@ The notch of the [[Spiegelman notch benchmark]]:
 
 ![Width and peak against h](images/notch-length-scale-width-peak-vs-h.png)
 
-*Band width and peak strain rate against $`h_{\min}`$ for every $`\ell`$, β = 0.1.*
+*Band width and peak strain rate against $`h_{\min}`$: micromorphic (β = 0.1) solid, for every $`\ell`$; Cosserat (c = 1) dashed.*
 
 Band width $`W`$ (km), β = 0.1. $`W`$ is the area of $`\dot\varepsilon_{II}`$ above the far-field background on a vertical cut through one limb, divided by the peak height and taken normal to the band, as the median of 8 cuts. The background is the median outside ±9 km of the peak.
 
@@ -188,11 +188,11 @@ Krylov iterations per Newton step (median / max), with every linear solve tight 
 | micromorphic $`\ell`$ = 1 km | 36/37 | 36/44 | 36/43 | 27/39 | 32/38 |
 | micromorphic $`\ell`$ = 0.5 km | 39/43 | 49/64 | 54/88 | 33/51 | 37/47 |
 | micromorphic $`\ell`$ = 0.25 km | 43/52 | 63/188 | stagnates | inexact Newton only | |
-| Cosserat $`\ell`$ = 1 km | 36/36 | 34/36 | 34/35 | | |
-| Cosserat $`\ell`$ = 0.5 km | 35/37 | 36/37 | 35/36 | | |
+| Cosserat $`\ell`$ = 1 km | 36/36 | 34/36 | 34/35 | 32/39 | 47/49 |
+| Cosserat $`\ell`$ = 0.5 km | 35/37 | 36/37 | 35/36 | 32/38 | 27/38 |
 | no length scale, $`\xi`$ = 0.03 | 35/38 | 47/50 | linear solve fails | | |
 
-Where the band is resolved on the coarse multigrid levels, the cost per Newton step does not change with refinement. That holds for micromorphic $`\ell \ge`$ 1 km and for Cosserat. It grows as the band approaches the coarse-level element size (micromorphic $`\ell`$ = 0.5 and 0.25 km). Without a length scale, the band shrinks with $`h`$ and the linear solve fails at refinement 3: 36, then 226, then 500 iterations, ending in `DIVERGED_LINEAR_SOLVE`.
+Where the band is resolved on the coarse multigrid levels, the cost per Newton step does not change with refinement. That holds for micromorphic $`\ell \ge`$ 1 km and for Cosserat. The one exception is a single point: Cosserat at $`\ell`$ = 1 km rises to 47 at refinement 5, on 16 ranks. It grows as the band approaches the coarse-level element size (micromorphic $`\ell`$ = 0.5 and 0.25 km). Without a length scale, the band shrinks with $`h`$ and the linear solve fails at refinement 3: 36, then 226, then 500 iterations, ending in `DIVERGED_LINEAR_SOLVE`.
 
 ### What the parameters do
 
@@ -212,14 +212,26 @@ Where the band is resolved on the coarse multigrid levels, the cost per Newton s
 
 ### Cosserat
 
-With $`c = 1`$ the Cosserat model converges in 4–5 exact Newton steps at refinements 1–3, at $`\xi = 0`$.
-- At the same $`\ell`$ its bands are slightly wider than the micromorphic ones and about four times weaker in peak strain rate: diffuse shear zones rather than sharp bands.
-- The width is set by $`\ell`$, and is insensitive to $`c`$ (0.5 or 1), the degree of $`\omega`$, and $`\xi`$.
-- $`c \to 0`$ recovers the plain problem.
+With $`c = 1`$ and P1 $`\omega`$ the Cosserat model converges at every refinement at $`\xi = 0`$:
+- 4–5 exact Newton steps at refinements 1–3;
+- 3–4 grid-sequenced steps at refinements 4 and 5.
+
+Its width does not change with refinement either:
+
+| $`\ell`$ (km) | ref 1 | ref 2 | ref 3 | ref 4 | ref 5 | peak, ref 5 |
+|---|---|---|---|---|---|---|
+| 0.5 | | 5.33 | 5.33 | 5.34 | 5.34 | 0.92 |
+| 1 | 6.61 | 6.63 | 6.65 | 6.68 | 6.69 | 0.46 |
+
+At the same $`\ell`$ the Cosserat bands are about 45% wider than the micromorphic ones (6.69 against 4.64 km at $`\ell`$ = 1 km) and 2–2.7 times weaker in peak strain rate: diffuse shear zones rather than sharp bands. The width is insensitive to $`c`$ (0.5 or 1), to the degree of $`\omega`$, and to $`\xi`$. $`c \to 0`$ recovers the plain problem.
+
+![Cosserat strain-rate maps, refinements 3-5](images/notch-length-scale-refinement-maps-cosserat.png)
+
+*Cosserat, c = 1, ξ = 0: $`\log_{10}\dot\varepsilon_{II}`$ at refinements 3, 4 and 5 (columns), $`\ell`$ = 1 and 0.5 km (rows).*
 
 ![Bands at refinement 3](images/notch-length-scale-bands-ref3.png)
 
-*Refinement 3, ξ = 0. Top: micromorphic, β = 0.1, $`\ell`$ = 1 and 0.5 km. Bottom: Cosserat, c = 1, $`\ell`$ = 1 and 0.5 km.*
+*Refinement 3, ξ = 0, colour range clipped to the bands. Top: micromorphic, β = 0.1, $`\ell`$ = 1 and 0.5 km. Bottom: Cosserat, c = 1, $`\ell`$ = 1 and 0.5 km.*
 
 ## What did not work
 
@@ -238,3 +250,4 @@ The longer account of the unregularised problem is on [[Spiegelman notch campaig
 - 2026-10-09/10: refinements 4 and 5 (16 ranks); the width is unchanged through refinement 5. The band-width estimator was settled as the integral width with a far-field background.
 - 2026-10-10: page re-planned around the formulations and examples. The running analysis moved to `REPORT.md` in uw3-campaigns.
 - 2026-10-10: multigrid cost against refinement, with and without a length scale.
+- 2026-10-10: Cosserat through refinement 5. With the far-field background it is about 45% wider and 2–2.7 times weaker than the micromorphic band (earlier: 15% and 4 times, from the whole-cut background).
