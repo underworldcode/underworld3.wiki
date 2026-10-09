@@ -49,7 +49,7 @@ H\,(\chi - m\,e) - \nabla\cdot(A\,\nabla\chi) = 0
 and the yield stress is shifted by the conjugate force $`s = H(e - \chi) = -A\nabla^2\chi`$:
 
 ```math
-\sigma_y = \operatorname{smoothmax}\!\left( C_{\mathrm{eff}} + p\sin\phi + m\,H\,(e - \chi),\; s_{\min} \right), \qquad s_{\min} = 0.02\,C .
+\sigma_y = \mathrm{smoothmax}\!\left( C_{\mathrm{eff}} + p\sin\phi + m\,H\,(e - \chi),\; s_{\min} \right), \qquad s_{\min} = 0.02\,C .
 ```
 
 In code this is the `F0`/`F1` pair above for `add_coupled_field`, plus the shifted yield stress. The parameters are $`l`$ and $`\beta = H/\eta_{bg}`$.
