@@ -150,7 +150,7 @@ Notch at $`\eta_{bg}V = 5\times10^{23}`$ Pa·s·mm/yr, $`\phi = 30°`$, $`C = 10
 ## How the parameters act
 
 - **$`l`$ sets the width.** At refinement 3, β = 0.1: $`W`$ = 2.45, 3.40, 4.26, 4.49 km at $`l`$ = 0.25, 0.5, 1, 2 km.
-  - $`W`$ rises steeply up to $`l \approx 1`$ km and then nearly saturates: at large $`l`$ the notch geometry, not $`l`$, bounds the band. Over $`l`$ = 0.25–1 km, $`W \approx 2 + 2.3\,l`$ km roughly. That is not proportional to $`l`$: the band has a structure set by the notch and the yield law on which $`l`$ acts.
+  - $`W`$ rises steeply up to $`l \approx 1`$ km and flattens beyond. Part of that flattening is the estimator, not the notch. Widening the integration window from ±6 km to the whole cut moves $`W`$ by at most 1%. But the background (the median of the cut) sits inside the band's broad tails at large $`l`$. With the background taken from outside the band, $`W`$ = 3.63, 4.62, 5.42 km at $`l`$ = 0.5, 1, 2 km: still sublinear, but not saturated by 2 km. Refinement 3 → 4 ratios are unchanged under every variant. Over $`l`$ = 0.25–1 km, $`W \approx 2 + 2.3\,l`$ km roughly. That is not proportional to $`l`$: the band has a structure set by the notch and the yield law on which $`l`$ acts.
   - The peak falls about 1.5× per doubling of $`l`$.
   - $`l`$ must be resolved: refinement 1 ($`h_{\min}`$ = 172 m) is under-resolved at every $`l`$, while refinements 2–4 agree down to $`l`$ = 0.25 km.
 - **$`\beta`$ is the short-wave rate-strengthening modulus.** It must exceed a threshold to regularise without $`\xi`$:
@@ -196,7 +196,7 @@ The ingredients a paper needs (@bknight):
 1. The monolithic coupled-field formulation and its Newton/FMG behaviour, including grid sequencing.
 2. The linearised argument: micromorphic coupling = rate strengthening restricted to modes shorter than $`l`$; $`\xi`$ = the same at all wavelengths. This explains why $`\xi`$ never gave a length and $`\beta`$ does.
 3. Mesh independence on the notch, by integral width and peak strain rate, to refinement 4 (5 for the final word).
-4. What sets the band: $`l`$ sets the width (saturating where the notch geometry takes over), $`\beta`$ must clear a threshold and then widens the band slightly, and $`\xi`$ sets the intensity, not the width. $`\xi`$ is optional, and a small amount of it buys Newton robustness out of proportion to its modulus.
+4. What sets the band: $`l`$ sets the width (sublinearly; whether the notch caps it needs a far-field background), $`\beta`$ must clear a threshold and then widens the band slightly, and $`\xi`$ sets the intensity, not the width. $`\xi`$ is optional, and a small amount of it buys Newton robustness out of proportion to its modulus.
 5. Micromorphic against Cosserat: both regularise. At the same $`l`$ the Cosserat bands are about 15% wider and about 4× weaker in peak strain rate. Their width is insensitive to $`c`$ and $`\xi`$.
 
 Still needed: the $`\beta`$ threshold against the softening modulus, and the low-β cells of the map at refinement 4; the saturation of $`W(l)`$ against the notch size (a wider notch should lift the plateau); other $`\eta_{bg}V`$ and $`\phi`$; refinement 5 in parallel.
@@ -206,3 +206,4 @@ Still needed: the $`\beta`$ threshold against the softening modulus, and the low
 - 2026-10-09 — created, from the overnight Hyperion campaign (2026-10-08/09) and Louis's choice of the micromorphic model as the default regularisation. The dead ends of the earlier attempts are on [[Spiegelman notch campaign 2026]] and in the campaign `HANDOFF.md`.
 - 2026-10-09 — refinement 4 converges (W and peak within 1% of refinement 3); integral width replaces the cut-off estimators; ξ sets the intensity, not the width; the Cosserat "twice as wide" withdrawn (an estimator artefact): about 15% wider, 4× weaker.
 - 2026-10-09 — the β–ξ map at refinement 3: ξ is optional, the β threshold rises as l falls, and ξ counts for more than β + 2ξ suggests; refinement 4 at l = 0.5 km.
+- 2026-10-09 — the W(l) plateau is partly the width estimator's background; refinement 3 → 4 unchanged.
