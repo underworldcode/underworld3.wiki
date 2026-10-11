@@ -258,7 +258,7 @@ Cosserat settings matched to the micromorphic widths at refinement 3:
 
 *Refinement 3, strain rate over background on the vertical cut at x = −15 km. Solid: micromorphic. Dashed: Cosserat, $`c`$ = 1. Dotted: Cosserat, small $`c`$.*
 
-- **At equal width the bands are nearly the same.** Peaks agree within 3–6%. At $`c`$ = 1 the Cosserat $`\ell`$ is 0.4–0.55 of the micromorphic one. At 4.62 km the $`c`$ = 1 band sits about 1 km from the micromorphic one along this cut; the small-$`c`$ band lies on it.
+- **At equal width the bands are nearly the same.** Peaks agree within 3–6%. At $`c`$ = 1 the Cosserat $`\ell`$ is 0.4–0.55 of the micromorphic one. At 4.62 km the $`c`$ = 1 band has the same dip (45°) but its trace lies about 1 km higher on every cut, so it roots higher on the notch; the small-$`c`$ trace follows the micromorphic one within about 0.3 km. At 3.63 km the traces agree within the 1 km left–right scatter of the micromorphic band itself.
 - **The Cosserat widths are mesh-independent.** From refinement 3 to 4 they change by under 0.3%, except at 2.66 km (2%).
 
 Solver cost on the matched pairs, with tight FMG (rtol 1e-8, no Eisenstat–Walker):
@@ -268,9 +268,9 @@ Solver cost on the matched pairs, with tight FMG (rtol 1e-8, no Eisenstat–Walk
 
 | $`W`$ (km) | model | Newton steps, refs 1 / 2 / 3 | Krylov per step, ref 3 | Newton, ref 4 | cold, refs 1 / 2 / 3 |
 |---|---|---|---|---|---|
-| 2.66 | micromorphic $`\ell`$ 0.25 | 9 / 11 / stalled | — | stalled | 1+8 / 1+10 / stalled |
+| 2.66 | micromorphic $`\ell`$ 0.25 | 8 / 10 / stalled | — | stalled | 1+8 / 1+10 / stalled |
 | 2.66 | Cosserat (0.14, 1) | 7 / 10 / 9 | 63 | 4 | 1+7 / 1+9 / — |
-| 3.63 | micromorphic $`\ell`$ 0.5 | 8 / 8 / 10 | 54 | 5 | 1+7 / 1+7 / 1+9 |
+| 3.63 | micromorphic $`\ell`$ 0.5 | 6 / 8 / 9 | 54 | 5 | 1+7 / 1+7 / 1+9 |
 | 3.63 | Cosserat (0.236, 1) | 6 / 6 / 5 | 45 | 3 | 1+6 / 1+7 / — |
 | 3.63 | Cosserat (0.25, 0.1) | 6 / 7 / 8 | 46 | 4 | failed / failed / 1+12 |
 | 4.62 | micromorphic $`\ell`$ 1 | 5 / 6 / 6 | 36 | 5 | 1+7 / 1+7 / 1+7 |
