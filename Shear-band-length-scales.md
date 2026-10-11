@@ -208,7 +208,7 @@ Where the band is resolved on the coarse multigrid levels, the cost per Newton s
 
   ![β–ξ map](images/notch-length-scale-beta-xi-map.png)
 
-  *Refinement 3, $`\ell`$ = 1 km (top) and 0.5 km (bottom): Newton steps, band width, peak over background, and the largest shift $`H\chi/C`$. The widths in this figure use the whole-cut median as background and read about 8% below the table above.*
+  *Refinement 3, $`\ell`$ = 1 km (top) and 0.5 km (bottom): Newton steps, band width, peak over background, and the largest $`H\chi/C`$ (a bound on how far the shift $`H(e-\chi)`$ can lower the yield stress, not the shift itself). The widths in this figure use the whole-cut median as background and read about 8% below the table above.*
 
 ### Cosserat
 
