@@ -194,6 +194,22 @@ Krylov iterations per Newton step (median / max), with every linear solve tight 
 
 Where the band is resolved on the coarse multigrid levels, the cost per Newton step does not change with refinement. That holds for micromorphic $`\ell \ge`$ 1 km and for Cosserat. The one exception is a single point: Cosserat at $`\ell`$ = 1 km rises to 47 at refinement 5, on 16 ranks. It grows as the band approaches the coarse-level element size (micromorphic $`\ell`$ = 0.5 and 0.25 km). Without a length scale, the band shrinks with $`h`$ and the linear solve fails at refinement 3: 36, then 226, then 500 iterations, ending in `DIVERGED_LINEAR_SOLVE`.
 
+### Inexact Newton: loose linear solves are enough
+
+Once the band has a length scale, the linear solves need not be tight. Micromorphic, β = 0.1, $`\ell`$ = 1 km, starting from the viscous solution, on 4 ranks:
+
+| linear solves | ref 2: Newton / total Krylov | ref 3: Newton / total Krylov | $`W`$ at ref 3 (km) |
+|---|---|---|---|
+| every solve to $`10^{-8}`$ | 6 / 231 | 6 / 227 | 4.617305 |
+| fixed rtol $`10^{-4}`$ | 6 / 97 | 6 / 91 | 4.617304 |
+| Eisenstat–Walker capped at $`10^{-3}`$ | 6 / 69 | 7 / 68 | 4.617305 |
+| Eisenstat–Walker capped at $`10^{-2}`$ | 7 / 54 | 7 / 43 | 4.617272 |
+
+- Capping the Eisenstat–Walker forcing at $`10^{-2}`$ cuts the Krylov work 4–5 times for at most one extra Newton step, and the width agrees to $`10^{-5}`$.
+- The uncapped default (forcing up to 0.1–0.3) took 15, 57 and more than 40 Newton steps at refinements 1–3: its early directions were loose enough that the line search fell to λ = 0.01–0.1.
+
+Multigrid and inexact Newton work here for the same reason. The regularised solution is not sensitive to small changes in the iterate, so a loose linear solve and a coarse-grid correction both point the right way. Without the length scale the band follows the mesh, and small changes move it.
+
 ### What the parameters do
 
 - **$`\ell`$ sets the width**, less than proportionally: 2.7, 3.6, 4.6 and 5.4 km at $`\ell`$ = 0.25, 0.5, 1 and 2 km.
@@ -205,6 +221,7 @@ Where the band is resolved on the coarse multigrid levels, the cost per Newton s
   - with $`\xi = 0`$ the solve converges at refinement 3 for $`\beta \ge 0.06`$ at $`\ell`$ = 1 km and $`\beta \ge 0.08`$ at $`\ell`$ = 0.5 km;
   - $`\beta`$ = 0.01 has no measurable effect.
 - **$`\xi`$ sets the band intensity, not its width.** At β = 0.1, $`\ell`$ = 1 km, raising $`\xi`$ from 0 to 0.02 lowers the peak 2–3× and changes $`W`$ by 1%. A small $`\xi`$ (0.005–0.02) removes the $`\beta`$ threshold and gives 5 Newton steps everywhere; it is optional.
+- **$`\beta`$ sets how much the band is strengthened.** In the band the shift $`H(e-\chi)`$ peaks at about $`3.7\beta C`$, nearly independent of $`\ell`$: 0.37 C at β = 0.1, 0.75 C at 0.2 and 1.1 C at 0.3. The flanks are weakened by 0.1–0.2 C. The largest shift is at the notch tip: 3.4 C at β = 0.1.
 
   ![β–ξ map](images/notch-length-scale-beta-xi-map.png)
 
@@ -282,7 +299,32 @@ Solver cost on the matched pairs, with tight FMG (rtol 1e-8, no Eisenstat–Walk
 - **Cosserat with $`c`$ = 1 takes as many Newton steps or fewer**, and its Krylov counts per step are similar.
 - **At 2.66 km the micromorphic FMG solve stalls at refinement 3, and Cosserat converges.**
 - **Small-$`c`$ Cosserat converges from the viscous solution but not from rest.**
-- **The pairs are not equally far from their thresholds.** They put micromorphic close to its threshold ($`\beta`$ = 0.1 at small $`\ell`$) and Cosserat ten times above its own ($`c`$ = 1). The same comparison at larger $`\beta`$ has not been run yet.
+- **A stiffer micromorphic coupling does not close the gap.** These pairs put micromorphic close to its $`\beta`$ threshold and Cosserat ten times above its $`c`$ threshold, so we repeated two of them at larger $`\beta`$, with $`\ell`$ retuned to the same width:
+
+| $`W`$ (km) | micromorphic | Newton steps, refs 1 / 2 / 3 | Krylov per step, refs 1 / 2 / 3 | Newton, ref 4 |
+|---|---|---|---|---|
+| 3.63 | β 0.1, $`\ell`$ 0.5 | 6 / 8 / 9 | 39 / 49 / 54 | 5 |
+| 3.63 | β 0.3, $`\ell`$ 0.272 | 7 / 8 / 10 | 38 / 45 / 43 | 4 |
+| 3.63 | β 1, $`\ell`$ 0.148 | 14 / 22 / 27 | 35 / 40 / 41 | 3 |
+| 2.66 | β 0.3, $`\ell`$ 0.138 | 8 / 17 / 17 | 42 / 72 / 155 | 5 |
+
+  A larger $`\beta`$ costs Newton steps and strengthens the band more (see "What the parameters do"). At 2.66 km the multigrid cost still grows with refinement. Cosserat with $`c`$ = 1 stays cheaper for narrow bands.
+
+## Example: the extruded notch in 3-D
+
+The 2-D notch extruded along strike $`z`$ and meshed with tetrahedra (P2 velocity, P1 $`\chi`$). The faces $`z = 0`$ and $`z = L_z`$ carry $`u_z = 0`$, so they are symmetry planes. Micromorphic, $`\ell`$ = 1 km, $`\xi = 0`$, 1.2 km elements across the band (about 2-D refinement 1.8, where $`W \approx`$ 4.6–5.0 km), $`L_z`$ = 6 km, 8 ranks.
+
+| | β = 0.1 | β = 0.3 |
+|---|---|---|
+| Newton steps | 6 | 5 |
+| Krylov per step | 29–46 | 25–37 |
+| $`W`$ at mid-strike (km) | 4.59 | 5.68 |
+| $`W`$ along strike (km) | 4.54–4.60 | 5.60–5.76 |
+| peak | 1.18 | 0.65 |
+
+The 3-D model reproduces 2-D: the same Newton count, flat multigrid, and a width within about 1.5% of 2-D at the same element size (peak 1.20–1.22 in 2-D). Two things were needed:
+- the shared-graph JIT, which generates 54 KB of C for this problem against 22 MB before it;
+- a coarse multigrid base, because the direct solve on the coarsest level dominated the cost on a fine base.
 
 ## What did not work
 
@@ -303,3 +345,4 @@ The longer account of the unregularised problem is on [[Spiegelman notch campaig
 - 2026-10-10: multigrid cost against refinement, with and without a length scale.
 - 2026-10-10: Cosserat through refinement 5. With the far-field background it is about 45% wider and 2–2.7 times weaker than the micromorphic band (earlier: 15% and 4 times, from the whole-cut background).
 - 2026-10-11: the Cosserat width map over $`\ell`$ and $`c`$, and the two models compared at equal width, including solver cost and cold starts.
+- 2026-10-13: stiffer micromorphic coupling at equal width; the strength shift against β; inexact Newton; the extruded notch in 3-D.
