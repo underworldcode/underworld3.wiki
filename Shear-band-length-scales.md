@@ -326,6 +326,8 @@ The 3-D model reproduces 2-D: the same Newton count, flat multigrid, and a width
 - the shared-graph JIT, which generates 54 KB of C for this problem against 22 MB before it;
 - a coarse multigrid base, because the direct solve on the coarsest level dominated the cost on a fine base.
 
+On a 1,387-tet base (refinement 2, 8 ranks), PETSc's native LU on the coarsest level costs 13% more than MUMPS: 1830 s against 1625 s, with the same 6 Newton steps and 51 Krylov iterations. A genuinely coarse base makes the native solve cheap enough, so MUMPS is not needed. The Krylov tolerance capped at $`10^{-2}`$ works in 3-D as in 2-D: 51 Krylov iterations against 229 with every solve to $`10^{-8}`$, 4.2× less time with the same coarse solver, and $`W`$ the same to five digits.
+
 ## What did not work
 
 - **Rate strengthening alone.** $`\xi`$ adds a modulus at every wavelength and no length, and the band width followed $`W \approx 31\sqrt{\xi h}`$ km. At refinement 3 with $`\xi \le 0.01`$, no solver route converged, even with exact linear solves: line search, trust region, warm start, homotopy, pseudo-transient continuation and partial Newton all failed.
@@ -345,4 +347,4 @@ The longer account of the unregularised problem is on [[Spiegelman notch campaig
 - 2026-10-10: multigrid cost against refinement, with and without a length scale.
 - 2026-10-10: Cosserat through refinement 5. With the far-field background it is about 45% wider and 2–2.7 times weaker than the micromorphic band (earlier: 15% and 4 times, from the whole-cut background).
 - 2026-10-11: the Cosserat width map over $`\ell`$ and $`c`$, and the two models compared at equal width, including solver cost and cold starts.
-- 2026-10-13: stiffer micromorphic coupling at equal width; the strength shift against β; inexact Newton; the extruded notch in 3-D.
+- 2026-10-13: stiffer micromorphic coupling at equal width; the strength shift against β; inexact Newton; the extruded notch in 3-D, with the coarse-level solve (native LU against MUMPS) and the capped Krylov tolerance.
