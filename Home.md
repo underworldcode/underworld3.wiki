@@ -10,6 +10,7 @@ They are not the documentation. `docs/` in the repository says how to use what w
 - [[Transport histories]] — the semi-Lagrangian flavours and the Eulerian path; which to use where.
 - [[Particle-to-field projection]] — reading scattered values back onto a field; the regularisations and their failures.
 - [[Solvers and multigrid]] — making the nonlinear solves converge; how they fail.
+- [[Fault multigrid]] — split-node faults on add-on hierarchies: the hierarchies tried, the split-level one we use, its transfer and frames, FMG behaviour against refinement, and the parallel load and its compromises.
 - [[Shear-band length scales]] — micromorphic and Cosserat continua that give a shear band its own width; the coupled-field machinery, what l, β and ξ do, what converges.
 - [[Benchmarks]] — the index by family; one page per benchmark type (viscoelastic: steady shear, Waters–King, confined cylinder, cross-slot, creeping confined cylinder; viscoplastic: the Spiegelman notch).
 
