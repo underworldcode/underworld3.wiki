@@ -30,3 +30,4 @@ A **campaign page** is a log while the campaign runs and for a while after; it i
 ## How to edit
 
 Clone `https://github.com/underworldcode/underworld3.wiki.git`, edit the page, add a dated line to its History, commit, push. Write in our voice: what we tried, why, what happened, what we do now. Keep the dead ends; they are the part a polished document deletes and a transcript buries.
+- [Tidal faulted shell](Tidal-faulted-shell) — global tidal response of an Enceladus-type shell with tiger-stripe faults (2026-10-15)
