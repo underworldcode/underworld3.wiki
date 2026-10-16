@@ -117,6 +117,18 @@ Net tangential displacement over one orbit, faulted minus unfaulted (De = 1, μ 
 
 The walking is not confined to the stripe block: it loads the shell as a four-lobed field, contraction across the stripes and extension along them, at about 30 % of the stripe offset in the near field and 5 % in the far hemisphere, with lobes reaching mid-latitudes along several meridians. At an ice Maxwell time of ten orbits the offset per orbit is 2 % of the diurnal slip, so the far-field strain accumulates at that fraction of the diurnal strain cycle per orbit.
 
+The strain of that net displacement (finite differences on the polar grid; inside the stripe block it is the stripes' own offsets over the grid spacing and is not a far-field quantity):
+
+![far-field strain](images/tidal-shell-farfield-strain-De1.png)
+
+| band from the stripe set | rms maximum shear strain per orbit | rms dilatation |
+|---|---|---|
+| 20–29° | 1.4e-3 (0.14 A) | 1.2e-3 |
+| 29–40° | 8.3e-4 (0.08 A) | 5.8e-4 |
+| 40–52° | 5.6e-4 (0.06 A) | 3.9e-4 |
+
+A rotated quadrupole, extension along one diagonal and contraction along the other: the far field of a right-lateral step across the set. The tidal in-plane strain amplitude is about 1.6 A, so beyond 30° the permanent strain per orbit is about 5 % of the diurnal strain amplitude at De = 1, and by the 1/De scaling about 1 % at De = 10. The map is element-noisy (a P2 velocity integrated on a grid and differenced); a smoother estimate would project the net displacement onto low-degree harmonics.
+
 A cut defect found on the way: a stripe built as a chain of great-circle arcs between exponential-map points (kinks at every vertex) lost part of its cut silently (11 of 16 facets at 9 points, fragments at 13); stripes are now single great-circle arcs. The library should refuse rather than truncate such a chain (open).
 
 ## Open
