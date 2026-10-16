@@ -104,7 +104,7 @@ Along the stripes (the paper's Fig. 4a): activity peaks at 0.4 to 0.6 of the len
 
 ## Far-field deformation (first result)
 
-Net tangential displacement over one orbit, faulted minus unfaulted (De = 1, μ = 0.4, overburden 0.04, stripe-mean net slip 0.0028):
+Net tangential displacement over one orbit, faulted minus unfaulted (De = 1, μ = 0.4, overburden 0.04, stripe-mean net slip 0.0016):
 
 ![far field](images/tidal-shell-farfield-De1.png)
 
@@ -115,7 +115,7 @@ Net tangential displacement over one orbit, faulted minus unfaulted (De = 1, μ 
 | beyond 90° | 0.00013 |
 | unfaulted shell's own residual (noise floor) | 0.00006 |
 
-The walking is not confined to the stripe block: it loads the shell as a four-lobed field, contraction across the stripes and extension along them, at about 30 % of the stripe offset in the near field and 5 % in the far hemisphere, with lobes reaching mid-latitudes along several meridians. At an ice Maxwell time of ten orbits the offset per orbit is 2 % of the diurnal slip, so the far-field strain accumulates at that fraction of the diurnal strain cycle per orbit.
+The walking is not confined to the stripe block: it loads the shell as a four-lobed field, contraction across the stripes and extension along them, at about half the stripe offset in the near field and 8 % in the far hemisphere, with lobes reaching mid-latitudes along several meridians.
 
 The strain of that net displacement (finite differences on the polar grid; inside the stripe block it is the stripes' own offsets over the grid spacing and is not a far-field quantity):
 
@@ -127,12 +127,16 @@ The strain of that net displacement (finite differences on the polar grid; insid
 | 29–40° | 8.3e-4 (0.08 A) | 5.8e-4 |
 | 40–52° | 5.6e-4 (0.06 A) | 3.9e-4 |
 
-A rotated quadrupole, extension along one diagonal and contraction along the other: the far field of a right-lateral step across the set. The tidal in-plane strain amplitude is about 1.6 A, so beyond 30° the permanent strain per orbit is about 5 % of the diurnal strain amplitude at De = 1, and by the 1/De scaling about 1 % at De = 10. The map is element-noisy (a P2 velocity integrated on a grid and differenced); a smoother estimate would project the net displacement onto low-degree harmonics.
+A rotated quadrupole, extension along one diagonal and contraction along the other: the far field of a right-lateral step across the set. The strain numbers are indicative only: the same bands read the same at De = 10 while the displacement there is three to six times smaller, so at 20–40° they are dominated by the stripe-tip near field and grid-scale structure rather than the far field (the finite-difference noise floor from the unfaulted residual is small, 1–3e-5). The displacement is the quantity to quote; a harmonic projection of it would give the clean low-degree far field.
+
+**At De = 10** (sixteen orbits, against its own locked twin): per-stripe net slip 0.0001 to 0.0002 per orbit and still drifting slowly at orbit 16 (the Maxwell tail), far-field displacement rms 0.00018 within 15° and 0.00005 beyond, against a floor of 0.00003: the far field is barely resolved at an ice-like Maxwell time, consistent with the 1/De scaling of the walking.
+
+![far field De 10](images/tidal-shell-farfield-De10.png)
 
 A cut defect found on the way: a stripe built as a chain of great-circle arcs between exponential-map points (kinks at every vertex) lost part of its cut silently (11 of 16 facets at 9 points, fragments at 13); stripes are now single great-circle arcs. The library should refuse rather than truncate such a chain (open).
 
 ## Open
 
-- The De 10 run to sixteen orbits (the slow Maxwell tail) and its far-field map; the far-field strain (surface divergence and shear of the net displacement).
+- A harmonic projection of the net displacement for the low-degree far field; De 10 beyond sixteen orbits if its tail matters.
 - Opening on the stripes; stripes of the real geometry; the Jaumann rate on a drag-free sphere (fails in the linear solve; not needed for the tide).
 - The cut's silent truncation of a kinked polyline.
