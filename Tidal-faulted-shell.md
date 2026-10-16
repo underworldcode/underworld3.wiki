@@ -1,5 +1,7 @@
 # Tidal response of a faulted thin shell
 
+> Continued (2026-10-17) as a 3-D box toy model of the same mechanism: [Box fault cyclic loading](Box-fault-cyclic-loading).
+
 A thin viscoelastic shell on a sphere, flexed by the degree-2 eccentricity tide, with tiger-stripe faults: what the faults do to the shell and what the tide does to the faults. Branch `feature/tidal-shell` (from `feature/fault-split-multigrid`); driver and post-processing in `scripts/sessions/tidal_shell/`; runs under `~/+Simulations/tidal_shell/` on hyperion. Thin-skin only, by ruling (2026-10-15), until it is clear what a thick shell would add.
 
 ## Implementation
