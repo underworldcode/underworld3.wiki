@@ -10,6 +10,14 @@ A thin viscoelastic shell on a sphere, flexed by the degree-2 eccentricity tide,
 - **Diagnostics** (all collective): membrane closed form each step; stress trace projected on the forcing patterns (amplitude and phase); per stripe the signed slip rate, cumulative slip and normal traction; polar stress fields saved for Coulomb-stress maps (`tidal_cff.py`: stripe-parallel receivers or the weakest plane, against a reference run).
 - **Library changes on the way** (all with tests in `tests/test_1092`): the cold-start lift of a datum-only solve returned converged in zero iterations; the rigid-rotation gauge is now projected out of the rotated residual norm (the Maxwell history left a Killing-mode component and the Newton loop floored at $`10^{-4}`$); the fault trace mass on a surface mesh took the triangle's weights and read the normal traction 5 to 8 times too high; the maps are drawn from nodal stress components because an expression with velocity gradients cannot cross ranks in the collective evaluator.
 
+## Mesh
+
+![mesh](images/tidal-shell-mesh.png)
+
+`SphericalManifold(cellSize=0.08)`: a uniform gmsh triangulation of the unit sphere, 4932 triangles, median edge 0.078, with no local refinement. `add_fault` snaps existing mesh nodes onto each requested great-circle arc and duplicates the interior ones (27 added nodes), so a stripe of length 0.52 is 8 mesh edges of 0.065 (7 on Stripe1, one of them doubled) and the stripe spacing of 0.14 rad is 1.8 cells. The stripe-averaged slip, the clamping-phase mechanics and the far field (wavelengths of order the sphere) are well above this scale; the tip stress concentrations, the shape of the along-strike slip profile and the stress shadow between stripes are resolved at the cell size only. The benchmark sweep used h = 0.3, 0.2, 0.15 on the unfaulted sheet; the faulted runs have not been repeated at a second resolution. Figure: `tidal_mesh_fig.py`.
+
+Local refinement is feasible but not yet used: `SphericalManifold(cellSize=0.16, refinement=1).adapt(metric, max_levels=2)` with a distance metric to the arcs runs on the manifold (4968 to 5698 cells for h = 0.03 on the stripes) and `add_fault` cuts the child (24 to 35 facets per stripe), but the bisected nodes sit on chords (|x| - 1 up to 2.4e-3) and would need projecting back to the sphere, and the sheet solver, fault contact and multigrid tail have not been exercised on an adapted manifold.
+
 ## Benchmarks
 
 Unit sphere, uniform membrane, no drag: breathing $`w = W`$ gives no tangential flow and stress $`6\eta W\mathbf P`$ (exact); a degree-2 radial pattern gives tangential velocity $`\tfrac{3}{11}W\nabla_s Y_2`$ for any rheology or thickness (7.2, 3.4, 2.5 % at h = 0.3, 0.2, 0.15). Maxwell transfer function, $`\omega\tau = 2\pi De`$: trace amplitude on the cos pattern $`\tfrac{24}{11}\mu A\,\omega\tau/\sqrt{1+\omega^2\tau^2}`$, lag behind the displacement $`\arctan(1/\omega\tau)`$.
@@ -136,6 +144,8 @@ A rotated quadrupole, extension along one diagonal and contraction along the oth
 A cut defect found on the way: a stripe built as a chain of great-circle arcs between exponential-map points (kinks at every vertex) lost part of its cut silently (11 of 16 facets at 9 points, fragments at 13); stripes are now single great-circle arcs. The library should refuse rather than truncate such a chain (open).
 
 ## Open
+
+- Resolution: the faulted runs are at one cell size (h = 0.08, stripes 8 edges long, 1.8 cells apart); a refined-stripe run (adapt-on-top on the manifold, with the nodes projected back to the sphere) would test the tip concentrations and the slip-profile shape.
 
 - A harmonic projection of the net displacement for the low-degree far field; De 10 beyond sixteen orbits if its tail matters.
 - Opening on the stripes; stripes of the real geometry; the Jaumann rate on a drag-free sphere (fails in the linear solve; not needed for the tide).
