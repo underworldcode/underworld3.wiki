@@ -6,7 +6,7 @@ What we understand about the viscoelastic constitutive models and their time int
 
 A model is named by three independent choices on `ViscoElasticPlasticFlowModel`: the **element** (maxwell, or jeffreys with a parallel solvent dashpot), the **relaxation law** (linear, or FENE-P with extensibility L²) and the **objective rate**. UCM, Oldroyd-B and FENE-P are three points in that space, and a Burgers element would be a second history. We treat this as a library of methods rather than one scheme, as a code carries several turbulence models, and we use domain-neutral names because the same machinery describes transient mantle rheology.
 
-The stress is stored as the logarithm of a conformation and stepped with an exponential (ETD) integrator at first order; the positive-definite update (the `deformation` convected step) adds the b² L Lᵀ term that makes the stretched target a product of two factors, and the cross-slot bifurcation appears only with it. For FENE-P the step is taken on the conformation at the lagged rate f*/λ, with f* carried as a nodal field so the matrix exponential of the record does not enter the compiled flux twice (inlined, it made the C-source generation take 85 s per step).
+The stress is stored as the logarithm of a conformation and stepped with an exponential (ETD) integrator at first order; the positive-definite update (the `deformation` convected step) adds the b² L Lᵀ term that makes the stretched target a product of two factors, and the cross-slot bifurcation appears only with it. Taken with the new velocity gradient, that step puts the stored stress into the momentum tangent; at a wall with $`\Delta t\,|\boldsymbol{\sigma}^*|/\eta \sim 1`$ Newton stalls, and `stretch_in_momentum` chooses how much of the stretch the momentum sees ([[Viscoelastic stretch at large steps]]). For FENE-P the step is taken on the conformation at the lagged rate f*/λ, with f* carried as a nodal field so the matrix exponential of the record does not enter the compiled flux twice (inlined, it made the C-source generation take 85 s per step).
 
 ## The equations
 
@@ -109,3 +109,4 @@ Second order for the positive-definite path (the second-order schemes combine le
 ## History
 
 - 2026-10-05 — created from the FENE-P work on PR #800; Louis renamed it; the equations for each model and the step were added with the convergence figure.
+- 2026-10-16 — the deformation step's cost in the momentum tangent at large steps, and `stretch_in_momentum`, linked to [[Viscoelastic stretch at large steps]].

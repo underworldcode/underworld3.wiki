@@ -60,7 +60,7 @@ Runs between 2026-10-04 16:30 and 2026-10-05 23:08 with a global-projection stre
 
 ## Lessons recorded elsewhere
 
-The FENE-P record ([[Constitutive models]]); the deficit fill and the limiter ([[Particle-to-field projection]]); St follows the velocity history, and lift collapses with resolution ([[Transport histories]]); the stall that looked like a hang ([[Solvers and multigrid]]); the benchmarks and the next target ([[Benchmarks]]).
+The FENE-P record ([[Constitutive models]]); the deficit fill and the limiter ([[Particle-to-field projection]]); St follows the velocity history, and lift collapses with resolution ([[Transport histories]]); the stall that looked like a hang ([[Solvers and multigrid]]); the benchmarks and the next target ([[Benchmarks]]); why the implicit stretch stalls at Courant 8 on the wall cell and how runs now get through it ([[Viscoelastic stretch at large steps]]).
 
 ## Next
 
@@ -69,3 +69,4 @@ The res-80 pair at Re 100 Wi 0.5 (Eulerian stress against forward global). Wi 2 
 ## History
 
 - 2026-10-05 — created at the end of the overnight queue and the FENE-P fix; meshes, frames and force traces added.
+- 2026-10-16 — the large-step runs at resolution 40 with wall cells 1/8 (implicit, tangent, linear, lagged, switching; Jacobian dumps) recorded on [[Viscoelastic stretch at large steps]].

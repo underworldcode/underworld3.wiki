@@ -64,6 +64,7 @@ one SNES solve, $`\alpha`$ set per iteration, monotone except for a back-off whe
 - **Nested iteration (coarse solve, interpolate, fine Newton).** Bands are one cell wide and mesh-dependent, so the coarse solution is far in residual (F₀ 0.32 vs 0.42 cold); fine Newton from it fails, the fine blend saves 30%, the coarse solve cost more than that. The same information is all a FAS coarse correction can carry.
 - **Ladders in V and in the rate-weakening cohesion homotopy** (100k and 604k cycles against 20k): see above.
 - **Nitsche free-slip with γ = 10** was a cliff, 100 times worse than 12.5, because h had been redefined under it. Rotated strong free-slip is preferred and needs no calibration.
+- **Preconditioning an indefinite viscoelastic velocity block** (confined cylinder, 2026-10): a stretch-free SPD preconditioning matrix tripled the inner iterations, GMRES + ASM smoothing stalled at the same step; the failure was the Newton problem. See [[Viscoelastic stretch at large steps]].
 - **Running 16 ranks on the 12-core laptop** froze the machine for its owner. All Claude jobs together stay within 8 cores; count ranks before every launch.
 
 ## Open
@@ -77,3 +78,4 @@ one SNES solve, $`\alpha`$ set per iteration, monotone except for a back-off whe
 
 - 2026-10-05 — created.
 - 2026-10-05 — the notch campaign's solver findings added: equations (yield law, soft-min substrate, tangents), the two linear failure modes, the restart, AL in the PC, the ladders, the gauge, FAS; "What did not work" extended; the new defaults recorded.
+- 2026-10-16 — the viscoelastic velocity block at large steps added to "What did not work" (preconditioning cannot fix it), with a link to its topic page.
