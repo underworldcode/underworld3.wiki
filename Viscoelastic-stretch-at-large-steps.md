@@ -41,9 +41,9 @@ The diagonal margin (min over mean of the velocity diagonal) was 0.33 on healthy
 | approach | what it does | result |
 |---|---|---|
 | implicit (default) | whole stretch with the new $`\mathbf{L}`$ | accurate; stalls at $`t = 0.85`$ ($`\Delta t = 1/60`$), $`t = 2.75`$ ($`1/120`$) |
-| `"tangent"` | each $`\mathbf{L}\mathbf{A}\mathbf{L}^T`$ by its tangent about the last step's $`\mathbf{L}^n`$ | matches implicit to $`10^{-3}`$ while it runs; stalls where implicit does |
+| `"tangent"` | each $`\mathbf{L}\mathbf{A}\mathbf{L}^T`$ by its tangent about the last step's $`\mathbf{L}^n`$ | matches implicit to $`10^{-3}`$ while it runs; at $`\Delta t = 1/60`$ stalls with it (step 52); at $`1/120`$ (Crank-Nicolson) went unstable at $`t = 1.75`$, where implicit ran to $`2.75`$ |
 | `"linear"` | drops the $`O(\Delta t^2 L^2)`$ terms from the momentum; the stored stress keeps them | **converges at every step**, Crank-Nicolson or backward Euler, $`\Delta t = 1/60`$ and $`1/30`$, to $`t = 3`$ |
-| `preconditioner_flux = "model"` | velocity block of the preconditioning matrix without the stretch terms (SPD) | Newton unchanged; inner iterations 22 against 7 at an easy step: at the wall the stretch is most of the operator (the viscous block's largest eigenvalue is a twelfth of the Jacobian's) |
+| `preconditioner_flux = "model"` | velocity block of the preconditioning matrix without the stretch terms (SPD for Stokes without yield) | Newton unchanged; inner iterations 22 against 7 at an easy step: at the wall the stretch is most of the operator (the viscous block's largest eigenvalue is a twelfth of the Jacobian's) |
 | `strategy = "bulletproof"` | GMRES × 8 + ASM smoothing on the velocity levels | cheaper inner solves on easy steps (4 to 6 iterations); stalls at the same step |
 | lagged stretch (`"split"`) | stretch with the last step's $`\mathbf{L}^n`$ so the momentum tangent holds no $`\boldsymbol{\sigma}^*`$ | **blows up in one or two steps**, in all three forms tried — see below |
 | per-step switching | implicit while it converges; a failed step restored and retaken with `"linear"` | **every step converges**; see below |
@@ -73,10 +73,10 @@ Over $`t = 0.6`$ to $`0.84`$, while every run was still going (mean drag coeffic
 | implicit, $`\Delta t = 1/120`$ (reference) | 4.76 | |
 | implicit, $`\Delta t = 1/60`$ | 5.27 | the step: +11 % |
 | `"linear"`, Crank-Nicolson, $`1/60`$ | 5.01 | the form: −5 % against implicit at the same step |
-| `"linear"`, backward Euler, $`1/60`$ | 5.74 | the time scheme: +9 % against implicit at the same step |
+| `"linear"`, backward Euler, $`1/60`$ | 5.74 | the time scheme: +14.5 % against `"linear"` Crank-Nicolson at the same step |
 | `"linear"`, backward Euler, $`1/30`$ | 5.42 | |
 
-Most of the accuracy a large step loses is the step itself, then backward Euler; the `"linear"` form costs least. The error is not monotone in $`\Delta t`$ (backward Euler at $`1/30`$ is closer than at $`1/60`$), and the drag still alternates in sign on about half the steps with backward Euler, so part of the ringing is not the time scheme. The two forms agree to first order in $`\Delta t\,|\mathbf{L}|`$: in the geodynamic regime, $`\Delta t\,|\mathbf{L}| \ll 1`$, they are interchangeable.
+The step and the time scheme cost about equally (+11 % and +14.5 %); the `"linear"` form costs least (−5 %). The error is not monotone in $`\Delta t`$ (backward Euler at $`1/30`$ is closer than at $`1/60`$), and the drag still alternates in sign on about half the steps with backward Euler, so part of the ringing is not the time scheme. The two forms agree to first order in $`\Delta t\,|\mathbf{L}|`$: in the geodynamic regime, $`\Delta t\,|\mathbf{L}| \ll 1`$, they are interchangeable.
 
 ## What the wall layer is
 
@@ -97,7 +97,7 @@ Sampled on rays normal to the cylinder at 15° intervals (driver flag `-uw_wall_
 - **Shear carries and amplifies it.** On the upstream shoulders the local Weissenberg number is 15 and tr c 3500: the Hookean dumbbell is stretched forty times its rest length. What accumulates is the streamwise normal stress, not the shear stress: $`N_1`$ is 17 to 1200 times $`\sigma_{tn}`$, so $`\tau_{II} \approx N_1/2`$.
 - **It is a tension.** In total stress the shoulders carry a principal tension of 32 along the wall, 15 to 30 times the local pressure, against a mild compression normal to it. (In incompressible flow the pressure level is a gauge set at the outflow: an ambient pressure above $`32\rho U^2`$ would make the layer compressive.)
 - **It is unresolved.** The half-width of the tension layer is 0.21 wall cells.
-- **It is not an elastic instability.** The Pakdel–McKinley parameter $`M^2 = (\lambda U/\mathcal{R})(N_1/\sigma_{tn})`$ peaks at 3.6, below the usual critical values. The indefinite Jacobian mode sits where the tension is largest: a geometric-stiffness term from a prestressed, curved, unresolved sheet.
+- **It may be an elastic instability.** The Pakdel–McKinley parameter $`M = \sqrt{(\lambda U/\mathcal{R})(N_1/\sigma_{tn})}`$ reaches 24 to 29 within two wall cells (Oldroyd-B, steps 41 and 48; 30 for FENE-P), above the critical values reported for curved-streamline flows (of order 5 to 10). At the sampling point nearest the wall it is 3.6 to 6.7, which is the value we first reported, wrongly, as the peak; further out it is larger still, but there the shear stress in its denominator vanishes and it means nothing. The indefinite Jacobian mode sits where the tension is largest, a prestressed, curved, unresolved sheet. Whether an instability is developing cannot be settled in 2-D on a mesh that does not resolve the layer.
 
 ## Finite extensibility does not remove it
 
@@ -113,9 +113,9 @@ The cap does what it is for: tr c on the rays stays below 90, the wall tension i
 
 This regime is a polymer one, outside rock deformation: elastic strains of order ten, a layer narrower than a cell. Rock stores elastic strain of order $`10^{-3}`$ before it yields, so the same flow in a geodynamic model is limited by yielding long before anything like this. Two consequences for how we set up viscoelastic-plastic models:
 
-- **The yield criterion must see the full stress invariant.** The stored stress here is almost entirely streamwise normal stress; a limit on resolved shear stress would not release it. `ViscoElasticPlasticFlowModel` yields on the invariant of the effective strain rate, which includes the carried stress and the objective terms, so it does.
+- **The yield criterion must see the full stress invariant.** The stored stress here is almost entirely streamwise normal stress; a limit on resolved shear stress would not release it. `ViscoElasticPlasticFlowModel` yields on the invariant of the effective strain rate, which includes the carried stress and the objective terms, so it should (we have not run a yielding case on the cylinder).
 - **Under lithostatic pressure the layer is compressive in total stress**, and the release is deviatoric (von Mises / Drucker–Prager); a tension cut-off matters only where the total stress can actually be tensile (near-surface, or with fluid pressure).
-- **Watch the conformation.** `constitutive_model.conformation_min_eigenvalue()` also returns `max`, the largest conformation eigenvalue; for a linear spring, a value much above one says the model is being used at elastic strains of order one, and the results are outside the regime it was chosen for.
+- **Watch the conformation.** `constitutive_model.conformation_min_eigenvalue()` also returns `max`, the largest conformation eigenvalue; for a linear spring, a value much above one says the model is being used at elastic strains of order one, and the results are outside the regime it was chosen for. It reads the history's own points and is not available for the Eulerian SUPG history, where the stored tensor has to be sampled directly (as the wall report does).
 
 ## What we claim, and what we do not
 
@@ -137,8 +137,9 @@ This regime is a polymer one, outside rock deformation: elastic strains of order
 
 Branch `feature/ve-stretch-split` (not yet a PR):
 
-- `ViscoElasticPlasticFlowModel(stretch_in_momentum="implicit" | "linear" | "tangent")`, settable between steps; the form each solve ran is in its solve report.
-- `solver.preconditioner_flux = "jacobian" | "model"` on the saddle-point solvers, with `preconditioner_flux` on the constitutive models (the flux itself by default; without the objective-rate terms for the viscoelastic model).
+- `ViscoElasticPlasticFlowModel(stretch_in_momentum="implicit" | "linear" | "tangent")`, settable between steps; the form each solve ran is in its solve report. Non-default forms need the deformation step (either integrator) and are refused elsewhere; `NavierStokesSLCN` / `NavierStokesSwarm` build their flux from the history and refuse them.
+- `solver.preconditioner_flux = "jacobian" | "model"` on the saddle-point solvers, with `preconditioner_flux` on the constitutive models (the flux itself by default; without the objective-rate terms for the viscoelastic model). Refused with rotated free-slip, on the semi-Lagrangian Navier-Stokes solvers, and with a smooth Jacobian surrogate; the adjoint preconditions with the transposed Jacobian. The preconditioner block is symmetric positive-definite only for Stokes without a yield stress.
+- Lands after #800 (FENE-P, the same constitutive code); the review record is `docs/reviews/2026-10/ve-stretch-split-adversarial-review.md`.
 - Tests: `tests/test_1075_preconditioner_flux.py`, `tests/test_1076_stretch_in_momentum_switch.py`.
 
 Campaign driver (`uw3-campaigns/ve_cylinder_demo/ve_cylinder.py`): `-uw_stretch`, `-uw_switch` (with `-uw_switch_margin`, `-uw_switch_retry`, `-uw_switch_wall`), `-uw_pc_flux`, `-uw_strategy`, `-uw_dump_newton step:its` (Jacobian, velocity rows and dof coordinates at chosen Newton iterates); the figure is `plot_stretch_forms.py`.
@@ -153,3 +154,4 @@ Campaign driver (`uw3-campaigns/ve_cylinder_demo/ve_cylinder.py`): `-uw_stretch`
 
 - 2026-10-16 — created: the Jacobian spectrum, preconditioning and smoothers, the lagged-stretch dead end, `"linear"` at Courant 8 and 16, the switching policy and the accuracy accounting.
 - 2026-10-17 — the wall layer measured (extension at the stagnation point, tension on the shoulders, unresolved, not an elastic instability); FENE-P reaches its cap at the same place and step; the consequences for yielding in our own models.
+- 2026-10-18 — corrected after the adversarial review: the Pakdel–McKinley M inside the layer is 24 to 30 (an elastic instability is plausible, not ruled out), the time scheme costs 14.5 % not 9 %, `"tangent"` went unstable at $`1/120`$, the preconditioner block is SPD only for Stokes without yield, the conformation check does not cover the Eulerian history, the yielding argument is unrun; the options now refuse where they cannot act.
