@@ -70,13 +70,13 @@ The surface carries the walk's far-field signature: a four-lobed pattern around 
 
 | De | Wa = 1/De | net slip per cycle | surface net displacement per cycle |
 |---|---|---|---|
-| 0.3 | 3.3 | −2.8 × 10⁻³ (cycle 2, still settling) | 7.8 × 10⁻⁴ |
+| 0.3 | 3.3 | −2.79 × 10⁻³ | 7.8 × 10⁻⁴ |
 | 1 | 1 | −1.12 × 10⁻³ | 3.0 × 10⁻⁴ |
 | 3 | 0.33 | −4.7 × 10⁻⁴ | 1.4 × 10⁻⁴ |
 | 10 | 0.1 | −1.9 × 10⁻⁴ | 6.2 × 10⁻⁵ |
 | 100 | 0.01 | −6.6 × 10⁻⁵ (still falling, about 12 % a cycle) | 3.3 × 10⁻⁵ |
 
-Between De 1 and 10 the walk falls as about De^−0.78, and De 3 sits on that line; the elastic-limit run is decaying toward the floor the same law predicts (about 3 × 10⁻⁵). A truly elastic body cannot sustain a walk: the back-stress of each increment has nowhere to go. The walk needs the Maxwell relaxation to remove it, and the relaxation per cycle sets the rate.
+From De 0.3 to 10 the walk falls as about De^−0.77 (0.76 between 0.3 and 1, 0.78 between 1 and 10), with De 3 on the line; the elastic-limit run is decaying toward the floor the same law predicts (about 3 × 10⁻⁵). A truly elastic body cannot sustain a walk: the back-stress of each increment has nowhere to go. The walk needs the Maxwell relaxation to remove it, and the relaxation per cycle sets the rate.
 
 **The walk needs the clamping in phase with the shear.** At 60° the clamping comes mainly from the normal load, which leads the shear by φ = 80°, so it is in quadrature with the driving:
 
