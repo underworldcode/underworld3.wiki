@@ -83,9 +83,9 @@ From De 0.3 to 10 the walk falls as about De^−0.77 (0.76 between 0.3 and 1, 0.
 | De 1, cycle 2 | net slip per cycle | fraction of the cycle's slip | surface net displacement |
 |---|---|---|---|
 | strike 30° (clamping in phase with the shear) | −1.17 × 10⁻³ | 0.25 | 3.4 × 10⁻⁴ |
-| strike 60° (clamping in quadrature) | +4.6 × 10⁻⁵ | 0.007 | 2.8 × 10⁻⁵ |
+| strike 60° (clamping in quadrature) | −4.6 × 10⁻⁵ (−5.2 × 10⁻⁵ steady) | 0.007 | 2.6 × 10⁻⁵ |
 
-In quadrature the slip still reverses twice a cycle at similar peak rates; the clamping shifts when the fault slides, not how far. This is the box form of the shell's site sweep: in-phase clamping gives a size asymmetry that relaxation accumulates into a walk, quadrature gives a timing asymmetry and almost none.
+In quadrature the slip still reverses twice a cycle at similar peak rates; the clamping shifts when the fault slides, not how far. Slip is reported right-lateral positive throughout; every oblique fault walks left-lateral. (The splitter labels the fault's sides by a coordinate-order rule that swaps as the fault rotates, between 30° and 45° on this geometry, so the raw jump changes sense with the angle; the driver now orients it from the geometry.) This is the box form of the shell's site sweep: in-phase clamping gives a size asymmetry that relaxation accumulates into a walk, quadrature gives a timing asymmetry and almost none.
 
 **Summary so far.** The Berne et al. mechanism needs three things at once: clamping that varies with the load, in phase with the shear; a relaxation time comparable to the period or shorter; and a fault free to slip. Given all three, the asymmetry accumulates into a steady walk and a steady far-field displacement, both scaling as roughly Wa^0.8. Gravity, absent here, would oppose the topography the walk builds and stop it at an amplitude of order the asymmetric driving stress over ρg.
 
