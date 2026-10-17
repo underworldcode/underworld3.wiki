@@ -40,7 +40,7 @@ The geometry follows DiCaprio et al. (2008), who used a block with a single stri
 
 ## Results
 
-*Provisional (2026-10-18): one box, one load, μ = 0.4, overburden 0.01, S = N = 0.01, φ = 80°, 20k cells on 16 ranks, 16 steps per cycle, six cycles per run. The De 0.3, De 3 and 60° runs are still in progress; this section is revised as they land.*
+*2026-10-18: one box, one load, μ = 0.4, overburden 0.01, S = N = 0.01, φ = 80°, 20k cells on 16 ranks, 16 steps per cycle, six cycles per run. Every run in the tables has finished except the 45° fault, whose steady value is already clear.*
 
 **A fault parallel to the loaded face's normal is not clamped by the load.** With the fault strike along x and free y faces, the end load's normal component σxx acts along the fault: the fault-averaged normal stress varies by ±1.6 × 10⁻⁴ over a cycle against a normal load of 10⁻², and the Coulomb strength is constant to 3 %. The net slip per cycle then decays to zero at every Maxwell time tried, as the elastic limit requires: the first cycle's offset is the friction hysteresis locked in from the unstressed start, and the back-stress of any further net slip stops it.
 
@@ -78,14 +78,15 @@ The surface carries the walk's far-field signature: a four-lobed pattern around 
 
 From De 0.3 to 10 the walk falls as about De^−0.77 (0.76 between 0.3 and 1, 0.78 between 1 and 10), with De 3 on the line; the elastic-limit run is decaying toward the floor the same law predicts (about 3 × 10⁻⁵). A truly elastic body cannot sustain a walk: the back-stress of each increment has nowhere to go. The walk needs the Maxwell relaxation to remove it, and the relaxation per cycle sets the rate.
 
-**The walk needs the clamping in phase with the shear.** At 60° the clamping comes mainly from the normal load, which leads the shear by φ = 80°, so it is in quadrature with the driving:
+**The walk needs the clamping in phase with the shear.** Rotating the fault changes how the end load divides between clamping and shear on it, and so the phase of the clamping relative to the shear. At De 1, steady values from the third cycle on (slip reported right-lateral positive; every oblique fault walks left-lateral):
 
-| De 1, cycle 2 | net slip per cycle | fraction of the cycle's slip | surface net displacement |
-|---|---|---|---|
-| strike 30° (clamping in phase with the shear) | −1.17 × 10⁻³ | 0.25 | 3.4 × 10⁻⁴ |
-| strike 60° (clamping in quadrature) | −4.6 × 10⁻⁵ (−5.2 × 10⁻⁵ steady) | 0.007 | 2.6 × 10⁻⁵ |
+| strike | far-field clamping phase relative to the shear | in-phase part of the clamping (cos(phase) × amplitude) | net slip per cycle | ratio to 30° | surface net displacement per cycle |
+|---|---|---|---|---|---|
+| 30° | −152° | 7.5 × 10⁻³ | −1.12 × 10⁻³ | 1 | 3.0 × 10⁻⁴ |
+| 45° | −108° | 3.2 × 10⁻³ | −4.4 × 10⁻⁴ | 0.39 | 1.0 × 10⁻⁴ |
+| 60° | −82° (near quadrature) | ≈ 1.4 × 10⁻³, changing sign | −5.2 × 10⁻⁵ | 0.05 | 2.6 × 10⁻⁵ |
 
-In quadrature the slip still reverses twice a cycle at similar peak rates; the clamping shifts when the fault slides, not how far. Slip is reported right-lateral positive throughout; every oblique fault walks left-lateral. (The splitter labels the fault's sides by a coordinate-order rule that swaps as the fault rotates, between 30° and 45° on this geometry, so the raw jump changes sense with the angle; the driver now orients it from the geometry.) This is the box form of the shell's site sweep: in-phase clamping gives a size asymmetry that relaxation accumulates into a walk, quadrature gives a timing asymmetry and almost none.
+The walk follows the part of the clamping in phase (here anti-phase) with the shear, the component that makes one half-cycle stronger than the other: the far-field estimate gives 0.43 at 45° against 0.39 measured. Near quadrature (60°) the slip still reverses twice a cycle at similar peak rates; the clamping shifts when the fault slides, not how far, and the walk almost vanishes. This is the box form of the shell's site sweep. (The splitter labels the fault's sides by a coordinate-order rule that swaps as the fault rotates, between 30° and 45° on this geometry, so the raw jump changes sense with the angle; the driver now orients it from the geometry.)
 
 **Summary so far.** The Berne et al. mechanism needs three things at once: clamping that varies with the load, in phase with the shear; a relaxation time comparable to the period or shorter; and a fault free to slip. Given all three, the asymmetry accumulates into a steady walk and a steady far-field displacement, both scaling as roughly Wa^0.8. Gravity, absent here, would oppose the topography the walk builds and stop it at an amplitude of order the asymmetric driving stress over ρg.
 
